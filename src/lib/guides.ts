@@ -12,7 +12,7 @@ export const SIZE_LABEL: Record<Size, string> = {
 const STATE_NAME: Record<string, string> = { CA: "California", NY: "New York", FL: "Florida", TX: "Texas", IL: "Illinois" };
 
 export type Guide = {
-  slug: string; kind: "state" | "size" | "color" | "location" | "coverup" | "city" | "topic";
+  path: string; slug: string; kind: "state" | "size" | "color" | "location" | "coverup" | "city" | "topic";
   title: string; h1: string; description: string; intro: string;
   input: EstimateInput; varyLabel: string; rows: { label: string; input: EstimateInput }[];
   why: string; faq: { q: string; a: string }[];
@@ -26,7 +26,7 @@ export const GUIDES: Guide[] = [];
 
 for (const [code, name] of Object.entries(STATE_NAME)) {
   const input = { ...BASE, state: code };
-  GUIDES.push({
+  GUIDES.push({ path: "",
     slug: `${name.toLowerCase().replace(" ", "-")}`, kind: "state",
     title: `Tattoo Removal Cost in ${name}: Estimate by Size`,
     h1: `How much does tattoo removal cost in ${name}?`,
@@ -45,7 +45,7 @@ for (const [code, name] of Object.entries(STATE_NAME)) {
 for (const s of sizes) {
   const input = { ...BASE, size: s };
   const nm = sizeName[s].toLowerCase();
-  GUIDES.push({
+  GUIDES.push({ path: "",
     slug: `${slugSize[s]}-tattoo`, kind: "size",
     title: `${sizeName[s]} Tattoo Removal Cost: Price & Sessions`,
     h1: `How much does ${nm} tattoo removal cost?`,
@@ -63,7 +63,7 @@ for (const s of sizes) {
 
 for (const c of ["Black", "Red", "Blue", "Green", "Yellow"]) {
   const input = { ...BASE, colors: [c] };
-  GUIDES.push({
+  GUIDES.push({ path: "",
     slug: `${c.toLowerCase()}-ink-tattoo`, kind: "color",
     title: `${c} Ink Tattoo Removal Cost & Sessions`,
     h1: `How much does ${c.toLowerCase()} ink tattoo removal cost?`,
@@ -81,7 +81,7 @@ for (const c of ["Black", "Red", "Blue", "Green", "Yellow"]) {
 
 for (const [loc, note] of [["Face", "head and neck"], ["Finger", "fingers"], ["Ankle", "ankles"], ["Foot", "feet"]] as const) {
   const input = { ...BASE, location: loc };
-  GUIDES.push({
+  GUIDES.push({ path: "",
     slug: `${loc.toLowerCase()}-tattoo`, kind: "location",
     title: `${loc} Tattoo Removal Cost & Sessions`,
     h1: `How much does ${loc.toLowerCase()} tattoo removal cost?`,
@@ -99,7 +99,7 @@ for (const [loc, note] of [["Face", "head and neck"], ["Finger", "fingers"], ["A
 
 {
   const input = { ...BASE, coverup: true };
-  GUIDES.push({
+  GUIDES.push({ path: "",
     slug: "cover-up-tattoo", kind: "coverup",
     title: "Cover-Up Tattoo Removal Cost: Fading vs Full Removal",
     h1: "How much does it cost to fade a tattoo for a cover-up?",
@@ -125,7 +125,7 @@ for (const [city, st, stName] of CITIES) {
   const adj = stName
     ? `Our model applies a ${stName} price adjustment to a size-based rate per session.`
     : `We do not yet have a local price adjustment for this area, so these figures use the US average and real prices may differ.`;
-  GUIDES.push({
+  GUIDES.push({ path: "",
     slug: `${city.toLowerCase().replace(" ", "-")}`, kind: "city",
     title: `Tattoo Removal in ${city}: Cost, Sessions & Timeline`,
     h1: `How much does tattoo removal cost in ${city}?`,
@@ -142,7 +142,7 @@ for (const [city, st, stName] of CITIES) {
 }
 
 const topicBase = (slug: string, title: string, h1: string, description: string, intro: string, why: string, faq: Guide["faq"], varyLabel: string, rows: Guide["rows"], input: EstimateInput) =>
-  GUIDES.push({ slug, kind: "topic", title, h1, description, intro, input, varyLabel, rows, why, faq });
+  GUIDES.push({ path: "", slug, kind: "topic", title, h1, description, intro, input, varyLabel, rows, why, faq });
 
 topicBase("laser-tattoo-removal-cost",
   "Laser Tattoo Removal Cost: Price per Session & Total",
@@ -183,3 +183,21 @@ topicBase("how-many-sessions-to-remove-a-tattoo",
 
 export const usd = (n: number) => "$" + n.toLocaleString("en-US");
 export function est(i: EstimateInput): Estimate { return calculateEstimate(i); }
+
+const TOPIC_PATH: Record<string, string> = {
+  "laser-tattoo-removal-cost": "laser-tattoo-removal-cost",
+  "tattoo-removal-cost-per-session": "tattoo-removal-cost-per-session",
+  "how-many-sessions-to-remove-a-tattoo": "tattoo-removal-sessions",
+};
+function pathFor(g: { slug: string; kind: string }): string {
+  switch (g.kind) {
+    case "state": return `tattoo-removal-${g.slug}`;
+    case "city": return g.slug === "new-york" ? "tattoo-removal-new-york-city" : `tattoo-removal-${g.slug}`;
+    case "size": return `${g.slug.replace(/-tattoo$/, "")}-tattoo-removal-cost`;
+    case "color": return `${g.slug.replace(/-tattoo$/, "")}-removal`;
+    case "location": return `${g.slug.replace(/-tattoo$/, "")}-tattoo-removal`;
+    case "coverup": return "cover-up-tattoo-removal";
+    default: return TOPIC_PATH[g.slug] ?? g.slug;
+  }
+}
+for (const g of GUIDES) g.path = pathFor(g);

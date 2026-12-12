@@ -5,17 +5,17 @@ import Calculator from "@/components/Calculator";
 import { SiteHeader, SiteFooter } from "@/components/Site";
 import { GUIDES, est, usd } from "@/lib/guides";
 
-export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slug })); }
+export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.path })); }
 export const dynamicParams = false;
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const g = GUIDES.find((x) => x.slug === params.slug);
+  const g = GUIDES.find((x) => x.path === params.slug);
   if (!g) return {};
-  return { title: g.title, description: g.description, alternates: { canonical: `/tattoo-removal-cost/${g.slug}` }, openGraph: { title: g.title, description: g.description, url: `https://tattooremovalcalculator.com/tattoo-removal-cost/${g.slug}` } };
+  return { title: g.title, description: g.description, alternates: { canonical: `/${g.path}` }, openGraph: { title: g.title, description: g.description, url: `https://tattooremovalcalculator.com/${g.path}` } };
 }
 
 export default function Guide({ params }: { params: { slug: string } }) {
-  const g = GUIDES.find((x) => x.slug === params.slug);
+  const g = GUIDES.find((x) => x.path === params.slug);
   if (!g) notFound();
   const e = est(g.input);
   const related = GUIDES.filter((x) => x.kind === g.kind && x.slug !== g.slug).slice(0, 4);
@@ -70,7 +70,7 @@ export default function Guide({ params }: { params: { slug: string } }) {
         </div>
         {related.length > 0 && (<>
           <h2 className="mt-10 text-xl font-bold">Related guides</h2>
-          <ul className="mt-2 list-disc pl-5">{related.map((r) => (<li key={r.slug}><Link className="text-primary underline" href={`/tattoo-removal-cost/${r.slug}`}>{r.h1}</Link></li>))}</ul>
+          <ul className="mt-2 list-disc pl-5">{related.map((r) => (<li key={r.slug}><Link className="text-primary underline" href={`/${r.path}`}>{r.h1}</Link></li>))}</ul>
         </>)}
         <p className="mt-8 text-sm text-gray-500">Next: <Link className="text-primary underline" href="/find-a-clinic">what to ask a clinic</Link>. Sources and methods are on the <Link className="text-primary underline" href="/about">About page</Link>.</p>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

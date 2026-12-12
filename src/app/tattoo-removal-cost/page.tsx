@@ -17,7 +17,7 @@ export default function Page() {
             <h2 className="text-xl font-bold">{label}</h2>
             <ul className="mt-2 grid gap-2 sm:grid-cols-2">
               {GUIDES.filter((g) => g.kind === k).map((g) => (
-                <li key={g.slug}><Link className="block rounded-lg border border-line p-3 text-primary hover:bg-section" href={`/tattoo-removal-cost/${g.slug}`}>{g.h1}</Link></li>
+                <li key={g.slug}><Link className="block rounded-lg border border-line p-3 text-primary hover:bg-section" href={`/${g.path}`}>{g.h1}</Link></li>
               ))}
             </ul>
           </section>

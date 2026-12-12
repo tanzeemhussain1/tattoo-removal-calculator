@@ -6,6 +6,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const fixed = ["", "/tattoo-removal-cost", "/find-a-clinic", "/about", "/privacy-policy", "/terms", "/disclaimer"];
   return [
     ...fixed.map((p) => ({ url: B + p, lastModified: now })),
-    ...GUIDES.map((g) => ({ url: `${B}/tattoo-removal-cost/${g.slug}`, lastModified: now })),
+    ...GUIDES.map((g) => ({ url: `${B}/${g.path}`, lastModified: now })),
   ];
 }
