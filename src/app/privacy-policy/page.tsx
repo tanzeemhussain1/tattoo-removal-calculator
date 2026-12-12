@@ -10,7 +10,7 @@ export default function Page() {
       <h2>Information we may receive automatically</h2>
       <p>Like most websites, our hosting provider (Vercel) may log technical data such as IP address, browser type, pages requested and timestamps for security and operation of the service. We use Google Search Console to see how the site appears in Google Search; it reports search queries and page performance, not individual visitors.</p>
       <h2>Cookies and advertising</h2>
-      <p>We do not currently set advertising or tracking cookies. If we add analytics or advertising in the future, we will update this policy and, where required, ask for your consent.</p>
+      <p>We use Google Analytics (GA4) to understand how visitors use the site, such as pages viewed, approximate location and device type. It sets cookies and sends this usage data to Google. We do not use it to identify you, and the calculator inputs you enter are not sent to us. You can opt out with Google&apos;s browser add-on (tools.google.com/dlpage/gaoptout) or by blocking cookies in your browser. We do not currently set advertising cookies; if we add advertising, we will update this policy and, where required, ask for your consent.</p>
       <h2>Clinic contact features</h2>
       <p>If you choose to call or contact a clinic listed on the site, that communication happens directly between you and the clinic, or through a call-tracking service we may use to measure referrals. Any information you give a clinic is handled under that clinic&apos;s own privacy practices. Clinic listings that involve a financial relationship with us will be clearly labeled as sponsored.</p>
       <h2>Sharing</h2>

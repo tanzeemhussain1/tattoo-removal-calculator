@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/inter";
 import "./globals.css";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tattooremovalcalculator.com"),
@@ -19,7 +20,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`font-sans text-ink antialiased`}>{children}</body>
+      <body className={`font-sans text-ink antialiased`}>{children}
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-327PTBHZF1" strategy="afterInteractive" />
+        <Script id="ga4" strategy="afterInteractive">{`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-327PTBHZF1");`}</Script>
+      </body>
     </html>
   );
 }
