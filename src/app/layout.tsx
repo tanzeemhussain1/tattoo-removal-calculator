@@ -4,9 +4,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tattooremovalcalculator.com"),
-  title: "Tattoo Removal Cost Calculator: Cost, Sessions & Timeline",
+  title: "Tattoo Removal Cost Calculator: Laser Removal Price, Sessions & Timeline",
   description:
-    "Free tattoo removal cost calculator. Get an estimate of cost per session, total cost, number of sessions and timeline, and see why. No email required.",
+    "Free tattoo removal cost calculator. Estimate laser tattoo removal cost per session, total cost, number of sessions and timeline, and see why. No email required.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Tattoo Removal Cost Calculator",

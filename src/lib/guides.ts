@@ -12,7 +12,7 @@ export const SIZE_LABEL: Record<Size, string> = {
 const STATE_NAME: Record<string, string> = { CA: "California", NY: "New York", FL: "Florida", TX: "Texas", IL: "Illinois" };
 
 export type Guide = {
-  slug: string; kind: "state" | "size" | "color" | "location" | "coverup";
+  slug: string; kind: "state" | "size" | "color" | "location" | "coverup" | "city" | "topic";
   title: string; h1: string; description: string; intro: string;
   input: EstimateInput; varyLabel: string; rows: { label: string; input: EstimateInput }[];
   why: string; faq: { q: string; a: string }[];
@@ -114,6 +114,72 @@ for (const [loc, note] of [["Face", "head and neck"], ["Finger", "fingers"], ["A
     ],
   });
 }
+
+
+const CITIES: [string, string, string | null][] = [
+  ["Houston", "TX", "Texas"], ["Los Angeles", "CA", "California"], ["Chicago", "IL", "Illinois"], ["New York", "NY", "New York"],
+  ["Atlanta", "US_AVG", null], ["Phoenix", "US_AVG", null], ["Las Vegas", "US_AVG", null],
+];
+for (const [city, st, stName] of CITIES) {
+  const input = { ...BASE, state: st };
+  const adj = stName
+    ? `Our model applies a ${stName} price adjustment to a size-based rate per session.`
+    : `We do not yet have a local price adjustment for this area, so these figures use the US average and real prices may differ.`;
+  GUIDES.push({
+    slug: `${city.toLowerCase().replace(" ", "-")}`, kind: "city",
+    title: `Tattoo Removal in ${city}: Cost, Sessions & Timeline`,
+    h1: `How much does tattoo removal cost in ${city}?`,
+    description: `Estimated laser tattoo removal cost in ${city} by tattoo size, with sessions and timeline. Free calculator, and what to ask local clinics.`,
+    intro: `Thinking about tattoo removal in ${city}? ${adj} Use the table as a planning range, then compare it with quotes from local clinics.`,
+    input, varyLabel: "Tattoo size",
+    rows: sizes.map((s) => ({ label: sizeName[s], input: { ...input, size: s } })),
+    why: `Size is the biggest driver of price. Skin type, ink colors, body location and layering change how many sessions you need. Clinic prices in ${city} vary by clinic and laser, so get at least two quotes.`,
+    faq: [
+      { q: `How many sessions of tattoo removal do I need in ${city}?`, a: `Our estimate for a medium professional black tattoo is ${calculateEstimate(input).sessionsLow} to ${calculateEstimate(input).sessionsHigh} sessions, spaced about 6 to 8 weeks apart. Session counts do not depend on the city.` },
+      { q: "Is this a quote?", a: "No. Only a clinic that examines your tattoo can give a quote." },
+    ],
+  });
+}
+
+const topicBase = (slug: string, title: string, h1: string, description: string, intro: string, why: string, faq: Guide["faq"], varyLabel: string, rows: Guide["rows"], input: EstimateInput) =>
+  GUIDES.push({ slug, kind: "topic", title, h1, description, intro, input, varyLabel, rows, why, faq });
+
+topicBase("laser-tattoo-removal-cost",
+  "Laser Tattoo Removal Cost: Price per Session & Total (Calculator)",
+  "How much does laser tattoo removal cost?",
+  "Laser tattoo removal cost by size: price per session, total cost, number of sessions and timeline. Free calculator with a clear explanation of why.",
+  "Laser is the standard method for removing tattoos, and its price depends mostly on tattoo size and how many sessions you need. Most sources put laser removal at roughly $200 to $500 per session, with the American Society of Plastic Surgeons reporting a higher national average of about $700. Below is our estimate by size for a professional black tattoo.",
+  "Cost per session rises with size, and larger or more colorful tattoos need more sessions. Total cost is the price per session times the number of sessions, so both matter. Packages can lower the total for full removal, but check what counts as a session.",
+  [
+    { q: "How much is laser tattoo removal per session?", a: `Our estimate for a medium tattoo is $${calculateEstimate(BASE).perSessionCost} per session at the US average. Small tattoos cost less and large ones more.` },
+    { q: "Is laser the only way to remove a tattoo?", a: "No, but it is the most common. This calculator only estimates laser removal." },
+    { q: "Does insurance cover tattoo removal?", a: "Tattoo removal is usually considered cosmetic and is generally not covered, but check your plan." },
+  ],
+  "Tattoo size", sizes.map((s) => ({ label: sizeName[s], input: { ...BASE, size: s } })), BASE);
+
+topicBase("tattoo-removal-cost-per-session",
+  "Tattoo Removal Cost per Session: What You Will Pay by Size",
+  "How much does tattoo removal cost per session?",
+  "Price per session for laser tattoo removal by tattoo size, and how that adds up over a full course.",
+  "Clinics usually price removal per session or as a package. Per-session prices depend mainly on the size of the tattoo.",
+  "Per-session pricing suits fading for a cover-up. For full removal, a package often costs less overall, but check what counts as one session and what happens if you need extra ones.",
+  [
+    { q: "Is it cheaper to pay per session or buy a package?", a: "For complete removal a package is often cheaper overall; for fading before a cover-up, per-session pricing is often better. Compare the total, not just the per-session price." },
+    { q: "What counts as one session?", a: "It varies by clinic. Ask whether passes, areas or time define a session." },
+  ],
+  "Tattoo size", sizes.map((s) => ({ label: sizeName[s], input: { ...BASE, size: s } })), BASE);
+
+topicBase("how-many-sessions-to-remove-a-tattoo",
+  "How Many Sessions Does Tattoo Removal Take? Estimate by Factor",
+  "How many sessions does it take to remove a tattoo?",
+  "How many laser sessions tattoo removal usually takes, and how skin type, ink color, size and layering change the number.",
+  "Most tattoos need roughly 8 to 12 sessions, but the range is wide. The Kirby-Desai study of laser removal found a range of about 3 to 20 sessions depending on skin type, location, ink colors, ink amount, scarring and layering.",
+  "Our estimate starts from a baseline and adds sessions for larger tattoos, professional ink, colored ink, difficult locations and layering. Sessions are spaced about 6 to 8 weeks apart.",
+  [
+    { q: "How long between sessions?", a: "About 6 to 8 weeks, so skin can heal and the body can clear the broken-up ink." },
+    { q: "Can I speed it up?", a: "Not safely. Treating too often raises the risk of scarring and pigment changes." },
+  ],
+  "Ink color", ["Black", "Red", "Blue", "Green", "Yellow"].map((k) => ({ label: k, input: { ...BASE, colors: [k] } })), BASE);
 
 export const usd = (n: number) => "$" + n.toLocaleString("en-US");
 export function est(i: EstimateInput): Estimate { return calculateEstimate(i); }

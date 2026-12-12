@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter } from "@/components/Site";
 import { GUIDES } from "@/lib/guides";
 
 export const metadata: Metadata = { title: "Tattoo Removal Cost Guides by State, Size, Color & Location", description: "Browse tattoo removal cost guides by state, tattoo size, ink color and body location, each with sessions and timeline.", alternates: { canonical: "/tattoo-removal-cost" } };
-const GROUPS: [string, string][] = [["state", "By state"], ["size", "By tattoo size"], ["color", "By ink color"], ["location", "By body location"], ["coverup", "Cover-ups"]];
+const GROUPS: [string, string][] = [["topic", "Popular questions"], ["city", "By city"], ["state", "By state"], ["size", "By tattoo size"], ["color", "By ink color"], ["location", "By body location"], ["coverup", "Cover-ups"]];
 export default function Page() {
   return (
     <main>

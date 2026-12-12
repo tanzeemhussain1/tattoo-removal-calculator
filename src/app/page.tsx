@@ -43,7 +43,7 @@ export default function Home() {
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-2 lg:items-center">
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">Free tattoo removal cost calculator</p>
-          <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">Wondering how much tattoo removal will actually cost?</h1>
+          <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">How much does laser tattoo removal cost?</h1>
           <p className="mt-4 text-lg text-gray-600">Get a clear, personalized estimate in under 30 seconds. No email required. And see exactly why.</p>
           <a href="#calculator" className="mt-6 inline-flex h-[52px] items-center rounded-lg bg-primary px-6 font-semibold text-white hover:bg-blue-700">Calculate Estimate →</a>
           <p className="mt-3 text-sm text-gray-500">Based on published dermatology research and commonly reported treatment patterns.</p>
@@ -107,7 +107,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-4 pb-14"><div className="mx-auto max-w-3xl"><h2 className="text-2xl font-bold">Cost guides</h2><p className="mt-2 text-gray-600">Browse estimates by <Link className="text-primary underline" href="/tattoo-removal-cost/texas">state</Link>, <Link className="text-primary underline" href="/tattoo-removal-cost/large-tattoo">size</Link>, <Link className="text-primary underline" href="/tattoo-removal-cost/blue-ink-tattoo">ink color</Link> and more in our <Link className="text-primary underline" href="/tattoo-removal-cost">full guide list</Link>, or see <Link className="text-primary underline" href="/find-a-clinic">what to ask a clinic</Link>.</p></div></section>
+      <section className="px-4 pb-14"><div className="mx-auto max-w-3xl"><h2 className="text-2xl font-bold">Cost guides</h2><p className="mt-2 text-gray-600">Popular: <Link className="text-primary underline" href="/tattoo-removal-cost/laser-tattoo-removal-cost">laser tattoo removal cost</Link>, <Link className="text-primary underline" href="/tattoo-removal-cost/tattoo-removal-cost-per-session">cost per session</Link>, <Link className="text-primary underline" href="/tattoo-removal-cost/how-many-sessions-to-remove-a-tattoo">how many sessions</Link>. Browse estimates by <Link className="text-primary underline" href="/tattoo-removal-cost/texas">state</Link>, <Link className="text-primary underline" href="/tattoo-removal-cost/large-tattoo">size</Link>, <Link className="text-primary underline" href="/tattoo-removal-cost/blue-ink-tattoo">ink color</Link> and more in our <Link className="text-primary underline" href="/tattoo-removal-cost">full guide list</Link>, or see <Link className="text-primary underline" href="/find-a-clinic">what to ask a clinic</Link>.</p></div></section>
       <SiteFooter />
     </main>
   );
