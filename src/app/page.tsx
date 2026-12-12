@@ -1,101 +1,123 @@
-import Image from "next/image";
+import Calculator from "@/components/Calculator";
+
+const FAQ = [
+  { q: "How much does tattoo removal cost?", a: "Most sources put laser tattoo removal at roughly $200 to $500 per session (RealSelf, Removery), while the American Society of Plastic Surgeons reports a higher national average of about $700. Size is the biggest driver of the price per session." },
+  { q: "How many sessions will I need?", a: "Most tattoos need about 8 to 12 sessions, but it ranges widely. The Kirby-Desai study found a range of about 3 to 20 sessions depending on skin type, location, ink colors, ink amount, scarring and layering." },
+  { q: "How long between sessions?", a: "Sessions are usually spaced 6 to 8 weeks apart so your skin can heal and your body can clear the broken-up ink. A 10-session course often takes around 15 to 20 months." },
+  { q: "Why do some colors cost more to remove?", a: "Black absorbs all common laser wavelengths and fades fastest. Green, blue and yellow need other wavelengths and often take more sessions, which raises the total." },
+  { q: "How long does it take to fade a tattoo for a cover-up?", a: "Fading for a cover-up often takes about three to five sessions, while full removal often takes ten to twelve." },
+  { q: "Is package pricing cheaper than paying per session?", a: "Per-session pricing suits fading for a cover-up. For complete removal, a package usually costs less overall, but check what counts as a session and what happens if you need extra ones." },
+  { q: "Does this calculator cover saline or other methods?", a: "No. The estimate assumes laser removal. Saline and other methods are not covered." },
+  { q: "Is this estimate a quote?", a: "No. It is an educational estimate based on published research and public pricing. Only a clinic that examines your tattoo can give you an actual quote." },
+];
+
+const STEPS = [
+  "Ask what counts as one session.",
+  "Ask whether the price is per session or a package, and what happens if you need extra sessions.",
+  "Ask which laser they use and how many sessions they expect for your ink colors.",
+  "Ask about consultation, aftercare and other fees.",
+  "Compare their total with your estimate range.",
+];
+
+const SOURCES = [
+  { t: "Kirby W, Desai A. A Clinical Scale for Predicting Tattoo Removal Sessions (2009)", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2923953/" },
+  { t: "American Society of Plastic Surgeons: Tattoo removal cost", u: "https://www.plasticsurgery.org/cosmetic-procedures/tattoo-removal/cost" },
+  { t: "RealSelf: Laser tattoo removal cost", u: "https://www.realself.com/laser-tattoo-removal/cost" },
+  { t: "Removery: Tattoo removal cost per session", u: "https://www.removery.com" },
+  { t: "ASDS: Tattoo removal", u: "https://www.asds.net" },
+];
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  };
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  return (
+    <main>
+      <header className="border-b border-line">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+          <span className="font-bold">Tattoo Removal Cost Calculator</span>
+          <nav className="hidden gap-6 text-sm sm:flex">
+            <a href="#calculator">Calculator</a><a href="#clinic-quote">Clinic quote</a><a href="#faq">FAQ</a><a href="#sources">Sources</a>
+          </nav>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </header>
+
+      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-2 lg:items-center">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wide text-primary">Free tattoo removal cost calculator</p>
+          <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">Wondering how much tattoo removal will actually cost?</h1>
+          <p className="mt-4 text-lg text-gray-600">Get a clear, personalized estimate in under 30 seconds. No email required. And see exactly why.</p>
+          <a href="#calculator" className="mt-6 inline-flex h-[52px] items-center rounded-lg bg-primary px-6 font-semibold text-white hover:bg-blue-700">Calculate Estimate →</a>
+          <p className="mt-3 text-sm text-gray-500">Based on published dermatology research and commonly reported treatment patterns.</p>
+        </div>
+        <div className="rounded-2xl border border-line bg-section p-6">
+          <div className="flex items-center justify-between"><span className="text-sm font-semibold uppercase text-gray-500">Sample estimate</span><span className="rounded bg-yellow-100 px-2 py-0.5 text-xs font-medium">Sample</span></div>
+          <div className="mt-4 grid grid-cols-2 gap-3">
+            {[["Per session", "$350"], ["Estimated total", "$2,500-$4,600"], ["Sessions", "8-12"], ["Timeline", "15-20 months"]].map(([l, v]) => (
+              <div key={l} className="rounded-xl border border-line bg-white p-4"><div className="text-sm text-gray-500">{l}</div><div className="mt-1 text-xl font-bold">{v}</div></div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs italic text-gray-500">Sample only: a medium professional tattoo with black ink.</p>
+        </div>
+      </section>
+
+      <section id="calculator" className="scroll-mt-4 bg-section px-4 py-14">
+        <div className="mx-auto max-w-3xl text-center">
+          <h2 className="text-3xl font-bold">Estimate your tattoo removal cost</h2>
+          <p className="mt-2 mb-8 text-gray-600">Eight quick questions. Estimates assume laser removal; saline and other methods are not covered.</p>
+        </div>
+        <Calculator />
+      </section>
+
+      <section id="clinic-quote" className="px-4 py-14">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-3xl font-bold">Got a Clinic Quote? Check It in 5 Steps</h2>
+          <ol className="mt-6 space-y-3">
+            {STEPS.map((s, i) => (
+              <li key={i} className="flex gap-4 rounded-xl border border-line p-4">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-white">{i + 1}</span>
+                <span>{s}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="faq" className="bg-section px-4 py-14">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-3xl font-bold">Frequently asked questions</h2>
+          <div className="mt-6 divide-y divide-line rounded-xl border border-line bg-white">
+            {FAQ.map((f) => (
+              <details key={f.q} className="group p-4">
+                <summary className="cursor-pointer font-semibold">{f.q}</summary>
+                <p className="mt-2 text-gray-600">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      </section>
+
+      <section id="sources" className="px-4 py-14">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-3xl font-bold">How we estimate, and our sources</h2>
+          <p className="mt-2 text-sm text-gray-500">Last updated: December 2026</p>
+          <p className="mt-4 text-gray-600">Session counts start from a baseline and adjust for the factors in the Kirby-Desai scale (skin type, location, ink colors, ink amount, layering). Prices combine a size-based price per session with a state adjustment, and are shown as ranges. This is a simplified educational model, not the clinical scale itself, and not a quote.</p>
+          <ul className="mt-4 list-disc space-y-1 pl-5">
+            {SOURCES.map((s) => (<li key={s.u}><a className="text-primary underline" href={s.u} rel="noopener noreferrer" target="_blank">{s.t}</a></li>))}
+          </ul>
+        </div>
+      </section>
+
+      <footer className="border-t border-line bg-section px-4 py-8 text-sm text-gray-600">
+        <div className="mx-auto max-w-3xl">
+          <p>This site is informational only and is not medical advice. Results vary, and complete removal is not guaranteed. Consult a licensed provider about your own skin and treatment. We are not a clinic and do not perform tattoo removal.</p>
+          <p className="mt-2">© 2026 tattooremovalcalculator.com</p>
+        </div>
       </footer>
-    </div>
+    </main>
   );
 }
