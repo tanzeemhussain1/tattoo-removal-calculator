@@ -46,7 +46,7 @@ export default function Home() {
           <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">How much does laser tattoo removal cost?</h1>
           <p className="mt-4 text-lg text-gray-600">Get a clear, personalized estimate in under 30 seconds. No email required. And see exactly why.</p>
           <a href="#calculator" className="mt-6 inline-flex h-[52px] items-center rounded-lg bg-primary px-6 font-semibold text-white hover:bg-blue-700">Calculate Estimate →</a>
-          <p className="mt-3 text-sm text-gray-500">Based on published dermatology research and commonly reported treatment patterns.</p>
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-gray-700"><li>✓ Free, no signup</li><li>✓ Based on Kirby-Desai research</li><li>✓ Shows why, not just a number</li><li>✓ Updated December 2026</li></ul>
         </div>
         <div className="rounded-2xl border border-line bg-section p-6">
           <div className="flex items-center justify-between"><span className="text-sm font-semibold uppercase text-gray-500">Sample estimate</span><span className="rounded bg-yellow-100 px-2 py-0.5 text-xs font-medium">Sample</span></div>

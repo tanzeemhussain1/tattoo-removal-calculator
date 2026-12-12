@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { calculateEstimate, type Estimate, type EstimateInput, type Size } from "@/lib/calculator-engine";
+import { useMemo, useState } from "react";
+import { calculateEstimate, type Estimate, type Size } from "@/lib/calculator-engine";
 
 const SIZES: { v: Size; label: string }[] = [
   { v: "XS", label: "Extra small (under 1 sq in, about a coin)" },
@@ -46,7 +46,15 @@ export default function Calculator({ initial = {} }: { initial?: CalcInitial }) 
   const [coverup, setCoverup] = useState(initial.coverup ?? "");
   const [state, setState] = useState(initial.state ?? "");
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [result, setResult] = useState<Estimate | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const complete = !!(size && colors.length && location && age && skin && professional && coverup && state);
+  const result: Estimate | null = useMemo(() => {
+    if (!complete) return null;
+    return calculateEstimate({
+      size: size as Size, colors, location, age, skin,
+      professional: professional === "yes", coverup: coverup === "yes", state,
+    });
+  }, [complete, size, colors, location, age, skin, professional, coverup, state]);
 
   function toggleColor(c: string) {
     setColors((p) => (p.includes(c) ? p.filter((x) => x !== c) : [...p, c]));
@@ -64,21 +72,17 @@ export default function Calculator({ initial = {} }: { initial?: CalcInitial }) 
     if (!coverup) err.coverup = "Tell us if it is a cover-up.";
     if (!state) err.state = "Choose your state.";
     setErrors(err);
+    setSubmitted(true);
     if (Object.keys(err).length) return;
-    const input: EstimateInput = {
-      size: size as Size, colors, location, age, skin,
-      professional: professional === "yes", coverup: coverup === "yes", state,
-    };
-    setResult(calculateEstimate(input));
-    setTimeout(() => document.getElementById("results")?.scrollIntoView({ behavior: "smooth" }), 50);
+    setTimeout(() => document.getElementById("results")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
   }
 
   const Err = ({ k }: { k: string }) =>
     errors[k] ? <p className="mt-1 text-sm text-red-600" role="alert">{errors[k]}</p> : null;
 
   return (
-    <>
-      <form onSubmit={submit} noValidate className="mx-auto max-w-3xl rounded-2xl border border-line bg-white p-6 sm:p-8">
+    <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-5 lg:items-start">
+      <form onSubmit={submit} noValidate className="rounded-2xl border border-line bg-white p-6 sm:p-8 lg:col-span-3">
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <label className={labelCls} htmlFor="size">Tattoo size *</label>
@@ -170,40 +174,50 @@ export default function Calculator({ initial = {} }: { initial?: CalcInitial }) 
         </p>
       </form>
 
-      {result && (
-        <section id="results" className="mx-auto mt-10 max-w-3xl scroll-mt-24">
-          <h2 className="text-2xl font-bold">Your estimate</h2>
-          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <Stat label="Per session" value={usd(result.perSessionCost)} />
-            <Stat label="Estimated total" value={`${usd(result.totalCostLow)}-${usd(result.totalCostHigh)}`} />
-            <Stat label="Sessions" value={`${result.sessionsLow}-${result.sessionsHigh}`} />
-            <Stat label="Timeline" value={`${result.timelineMonthsLow}-${result.timelineMonthsHigh} months`} />
+      <aside id="results" className="scroll-mt-4 lg:sticky lg:top-4 lg:col-span-2">
+        {!result ? (
+          <div className="rounded-2xl border border-dashed border-line bg-white p-6 text-center">
+            <p className="font-semibold">Your estimate appears here</p>
+            <p className="mt-1 text-sm text-gray-500">Answer all 8 questions and it updates instantly. {submitted ? "Some answers are still missing." : ""}</p>
           </div>
-          <p className="mt-4 rounded-lg bg-section p-4 text-sm">
-            <strong>Estimate reliability: {result.reliabilityLabel}</strong> ({"★".repeat(result.reliabilityStars)}{"☆".repeat(5 - result.reliabilityStars)}). {result.reliabilityReason}
-          </p>
-          <p className="mt-2 text-sm text-gray-500">Not included: consultation fees, aftercare products, or extra sessions beyond the range shown. Sessions are spaced about 6-8 weeks apart.</p>
+        ) : (
+          <div className="rounded-2xl border border-line bg-white p-6">
+            <h2 className="text-xl font-bold">Your estimate</h2>
+            <div className="mt-4 grid grid-cols-2 gap-3">
+              <Stat label="Per session" value={usd(result.perSessionCost)} />
+              <Stat label="Sessions" value={`${result.sessionsLow}-${result.sessionsHigh}`} />
+              <div className="col-span-2"><Stat label="Estimated total" value={`${usd(result.totalCostLow)}-${usd(result.totalCostHigh)}`} /></div>
+              <div className="col-span-2"><Stat label="Timeline" value={`${result.timelineMonthsLow}-${result.timelineMonthsHigh} months`} /></div>
+            </div>
+            <p className="mt-4 rounded-lg bg-section p-3 text-sm">
+              <strong>Estimate reliability: {result.reliabilityLabel}</strong> ({"★".repeat(result.reliabilityStars)}{"☆".repeat(5 - result.reliabilityStars)}). {result.reliabilityReason}
+            </p>
+            <p className="mt-2 text-xs text-gray-500">Not included: consultation fees, aftercare products, or extra sessions beyond the range shown. Sessions are spaced about 6-8 weeks apart.</p>
 
-          <h3 className="mt-8 text-xl font-bold">Why this is your estimate</h3>
-          {result.whyFactors.length === 0 ? (
-            <p className="mt-2 text-gray-600">Nothing about your tattoo adds extra sessions beyond the baseline, so this is the simplest case.</p>
-          ) : (
-            <ul className="mt-3 space-y-3">
-              {result.whyFactors.map((f) => (
-                <li key={f.name} className="rounded-xl border border-line p-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-semibold">{f.name}</span>
-                    <span className="rounded-full bg-blue-50 px-3 py-1 text-sm font-medium text-primary">{f.impact}</span>
-                  </div>
-                  <p className="mt-1 text-sm text-gray-600">{f.reason}</p>
-                  <p className="mt-1 text-xs text-gray-500">Source: {f.source}</p>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      )}
-    </>
+            <h3 className="mt-6 text-lg font-bold">Why this is your estimate</h3>
+            {result.whyFactors.length === 0 ? (
+              <p className="mt-2 text-sm text-gray-600">Nothing about your tattoo adds extra sessions beyond the baseline, so this is the simplest case.</p>
+            ) : (
+              <ul className="mt-3 space-y-3">
+                {result.whyFactors.map((f) => (
+                  <li key={f.name} className="rounded-xl border border-line p-3">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-semibold">{f.name}</span>
+                      <span className="rounded-full bg-blue-50 px-2.5 py-0.5 text-sm font-medium text-primary">{f.impact}</span>
+                    </div>
+                    <div className="mt-2 h-1.5 w-full rounded bg-section" aria-hidden="true">
+                      <div className="h-1.5 rounded bg-primary" style={{ width: `${Math.min(100, Math.max(8, Math.abs(f.points) * 25))}%` }} />
+                    </div>
+                    <p className="mt-2 text-sm text-gray-600">{f.reason}</p>
+                    <p className="mt-1 text-xs text-gray-500">Source: {f.source}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </aside>
+    </div>
   );
 }
 
