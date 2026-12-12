@@ -100,7 +100,7 @@ export default function Home() {
         <div className="mx-auto max-w-3xl">
           <h2 className="text-3xl font-bold">How we estimate, and our sources</h2>
           <p className="mt-2 text-sm text-gray-500">Last updated: December 2026</p>
-          <p className="mt-4 text-gray-600">Session counts start from a baseline and adjust for the factors in the Kirby-Desai scale (skin type, location, ink colors, ink amount, layering). Prices combine a size-based price per session with a state adjustment, and are shown as ranges. This is a simplified educational model, not the clinical scale itself, and not a quote.</p>
+          <p className="mt-4 text-gray-600">Session counts start from a baseline and adjust for the factors in the Kirby-Desai scale (skin type, location, ink colors, ink amount, layering). Prices combine a size-based price per session with a state adjustment, and are shown as ranges. The base rates are our own planning figures within publicly reported ranges, and state adjustments are assumptions; see <a className="text-primary underline" href="/about">About &amp; methodology</a> for details. This is a simplified educational model, not the clinical scale itself, and not a quote.</p>
           <ul className="mt-4 list-disc space-y-1 pl-5">
             {SOURCES.map((s) => (<li key={s.u}><a className="text-primary underline" href={s.u} rel="noopener noreferrer" target="_blank">{s.t}</a></li>))}
           </ul>

@@ -12,6 +12,14 @@ export default function Page() {
         <li><strong>Total cost:</strong> price per session times the session range, with a 10% price margin.</li>
         <li><strong>Timeline:</strong> sessions are spaced about 6 to 8 weeks apart.</li>
       </ul>
+      <h2>Where the prices come from</h2>
+      <p>Per-session base rates are our own planning figures, chosen to sit inside publicly reported ranges. They are not any clinic&apos;s price list. What the sources say:</p>
+      <ul>
+        <li>RealSelf reports an average of <strong>$200 to $500 for a single laser session</strong> in the U.S., an overall average of $693 across 796 patient reviews, and says larger tattoos need more sessions and cost more.</li>
+        <li>The American Society of Plastic Surgeons reports an average of <strong>$697</strong> for laser skin treatments such as tattoo removal, without saying whether that is per session or a total.</li>
+        <li>Clinics often price by size (for example by square inch), so we scale our rate by size band: extra small $170, small $250, medium $350, large $600, extra large $800. The smallest and largest bands fall outside the $200 to $500 range because that range describes a typical session, not every size.</li>
+      </ul>
+      <p>State adjustments (California +7%, New York +3%, Illinois -3%, Florida -7%, Texas -10%) are our own assumptions and are not measured from a dataset. Published state averages we found are total-treatment figures that mix tattoo sizes and session counts, so they cannot be converted into per-session adjustments reliably. Treat state differences as rough, and check local quotes.</p>
       <h2>Limits you should know about</h2>
       <ul>
         <li>This is a simplified educational model, not the clinical scale itself.</li>
