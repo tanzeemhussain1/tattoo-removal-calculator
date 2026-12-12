@@ -1,4 +1,11 @@
 import type { MetadataRoute } from "next";
+import { GUIDES } from "@/lib/guides";
+const B = "https://tattooremovalcalculator.com";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: "https://tattooremovalcalculator.com", lastModified: new Date() }];
+  const now = new Date();
+  const fixed = ["", "/tattoo-removal-cost", "/find-a-clinic", "/about", "/privacy-policy", "/terms", "/disclaimer"];
+  return [
+    ...fixed.map((p) => ({ url: B + p, lastModified: now })),
+    ...GUIDES.map((g) => ({ url: `${B}/tattoo-removal-cost/${g.slug}`, lastModified: now })),
+  ];
 }

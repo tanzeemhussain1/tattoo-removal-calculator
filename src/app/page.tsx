@@ -1,4 +1,6 @@
 import Calculator from "@/components/Calculator";
+import Link from "next/link";
+import { SiteHeader, SiteFooter } from "@/components/Site";
 
 const FAQ = [
   { q: "How much does tattoo removal cost?", a: "Most sources put laser tattoo removal at roughly $200 to $500 per session (RealSelf, Removery), while the American Society of Plastic Surgeons reports a higher national average of about $700. Size is the biggest driver of the price per session." },
@@ -36,14 +38,7 @@ export default function Home() {
 
   return (
     <main>
-      <header className="border-b border-line">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-          <span className="font-bold">Tattoo Removal Cost Calculator</span>
-          <nav className="hidden gap-6 text-sm sm:flex">
-            <a href="#calculator">Calculator</a><a href="#clinic-quote">Clinic quote</a><a href="#faq">FAQ</a><a href="#sources">Sources</a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-2 lg:items-center">
         <div>
@@ -112,12 +107,8 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-line bg-section px-4 py-8 text-sm text-gray-600">
-        <div className="mx-auto max-w-3xl">
-          <p>This site is informational only and is not medical advice. Results vary, and complete removal is not guaranteed. Consult a licensed provider about your own skin and treatment. We are not a clinic and do not perform tattoo removal.</p>
-          <p className="mt-2">© 2026 tattooremovalcalculator.com</p>
-        </div>
-      </footer>
+      <section className="px-4 pb-14"><div className="mx-auto max-w-3xl"><h2 className="text-2xl font-bold">Cost guides</h2><p className="mt-2 text-gray-600">Browse estimates by <Link className="text-primary underline" href="/tattoo-removal-cost/texas">state</Link>, <Link className="text-primary underline" href="/tattoo-removal-cost/large-tattoo">size</Link>, <Link className="text-primary underline" href="/tattoo-removal-cost/blue-ink-tattoo">ink color</Link> and more in our <Link className="text-primary underline" href="/tattoo-removal-cost">full guide list</Link>, or see <Link className="text-primary underline" href="/find-a-clinic">what to ask a clinic</Link>.</p></div></section>
+      <SiteFooter />
     </main>
   );
 }

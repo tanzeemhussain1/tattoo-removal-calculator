@@ -1,0 +1,119 @@
+import { calculateEstimate, type Estimate, type EstimateInput, type Size } from "@/lib/calculator-engine";
+
+export const BASE: EstimateInput = {
+  size: "Medium", colors: ["Black"], location: "Arm", age: "5+yr", skin: "II",
+  professional: true, coverup: false, state: "US_AVG",
+};
+
+export const SIZE_LABEL: Record<Size, string> = {
+  XS: "extra small (under 1 sq in)", Small: "small (1-4 sq in)", Medium: "medium (4-9 sq in)",
+  Large: "large (9-25 sq in)", XL: "extra large (over 25 sq in)",
+};
+const STATE_NAME: Record<string, string> = { CA: "California", NY: "New York", FL: "Florida", TX: "Texas", IL: "Illinois" };
+
+export type Guide = {
+  slug: string; kind: "state" | "size" | "color" | "location" | "coverup";
+  title: string; h1: string; description: string; intro: string;
+  input: EstimateInput; varyLabel: string; rows: { label: string; input: EstimateInput }[];
+  why: string; faq: { q: string; a: string }[];
+};
+
+const sizes: Size[] = ["XS", "Small", "Medium", "Large", "XL"];
+const sizeName: Record<Size, string> = { XS: "Extra small", Small: "Small", Medium: "Medium", Large: "Large", XL: "Extra large" };
+const slugSize: Record<Size, string> = { XS: "extra-small", Small: "small", Medium: "medium", Large: "large", XL: "extra-large" };
+
+export const GUIDES: Guide[] = [];
+
+for (const [code, name] of Object.entries(STATE_NAME)) {
+  const input = { ...BASE, state: code };
+  GUIDES.push({
+    slug: `${name.toLowerCase().replace(" ", "-")}`, kind: "state",
+    title: `Tattoo Removal Cost in ${name}: Estimate by Size`,
+    h1: `How much does tattoo removal cost in ${name}?`,
+    description: `Estimated laser tattoo removal cost in ${name} by tattoo size, with sessions and timeline. Free calculator, no email needed.`,
+    intro: `This guide shows estimated laser tattoo removal prices in ${name}. Our model applies a ${name} price adjustment to a size-based rate per session, so the same tattoo can cost more or less here than the US average.`,
+    input, varyLabel: "Tattoo size",
+    rows: sizes.map((s) => ({ label: sizeName[s], input: { ...input, size: s } })),
+    why: `The biggest driver of price in any state is tattoo size. The state adjustment shifts the price per session up or down, but size, ink colors and skin type usually change the total more. Clinic prices in ${name} vary by city, so treat the figures as a planning range and get a quote.`,
+    faq: [
+      { q: `Is tattoo removal more expensive in ${name} than the US average?`, a: `In our model the ${name} price per session for a medium tattoo is $${calculateEstimate(input).perSessionCost} versus $${calculateEstimate(BASE).perSessionCost} at the US average. Real clinic prices vary by city.` },
+      { q: "Is this a quote?", a: "No. It is an educational estimate. Only a clinic that examines your tattoo can give a quote." },
+    ],
+  });
+}
+
+for (const s of sizes) {
+  const input = { ...BASE, size: s };
+  const nm = sizeName[s].toLowerCase();
+  GUIDES.push({
+    slug: `${slugSize[s]}-tattoo`, kind: "size",
+    title: `${sizeName[s]} Tattoo Removal Cost: Price, Sessions & Timeline`,
+    h1: `How much does ${nm} tattoo removal cost?`,
+    description: `Estimated cost, sessions and timeline to remove a ${SIZE_LABEL[s]} tattoo, compared across states. Free calculator.`,
+    intro: `A ${SIZE_LABEL[s]} tattoo is priced from a size-based rate per session. Below is our estimate for a professional black-ink tattoo on the arm, with a comparison across states.`,
+    input, varyLabel: "State",
+    rows: [["US average", "US_AVG"], ...Object.entries(STATE_NAME).map(([c, n]) => [n, c])].map(([label, st]) => ({ label, input: { ...input, state: st } })),
+    why: "Size sets the price per session and adds sessions for larger pieces. Ink colors, skin type, body location and layering then adjust the session count using the Kirby-Desai factors.",
+    faq: [
+      { q: `How many sessions does a ${nm} tattoo need?`, a: `Our estimate for a professional black tattoo is ${calculateEstimate(input).sessionsLow} to ${calculateEstimate(input).sessionsHigh} sessions, spaced about 6 to 8 weeks apart.` },
+      { q: "Can the cost be lower?", a: "Black ink on a fair skin type responds fastest. Colored ink, darker skin, hands, feet and layering can raise the session count." },
+    ],
+  });
+}
+
+for (const c of ["Black", "Red", "Blue", "Green", "Yellow"]) {
+  const input = { ...BASE, colors: [c] };
+  GUIDES.push({
+    slug: `${c.toLowerCase()}-ink-tattoo`, kind: "color",
+    title: `${c} Ink Tattoo Removal Cost & Sessions`,
+    h1: `How much does ${c.toLowerCase()} ink tattoo removal cost?`,
+    description: `Estimated cost and sessions to remove a ${c.toLowerCase()} ink tattoo, compared with other ink colors. Free calculator.`,
+    intro: `Ink color changes how many sessions removal usually takes. This page estimates a medium professional ${c.toLowerCase()} tattoo on the arm and compares it with other colors.`,
+    input, varyLabel: "Ink color",
+    rows: ["Black", "Red", "Blue", "Green", "Yellow"].map((k) => ({ label: k, input: { ...input, colors: [k] } })),
+    why: "Black absorbs all common laser wavelengths and fades fastest. Other colors often need different wavelengths and more sessions, which raises the total. Multi-colored tattoos are harder to estimate.",
+    faq: [
+      { q: `Is ${c.toLowerCase()} ink harder to remove than black?`, a: c === "Black" ? "Black is generally the easiest color to remove." : `In our model ${c.toLowerCase()} adds sessions compared with black, so the total is higher.` },
+      { q: "What about several colors?", a: "Use the calculator and select every color. Multi-color tattoos lower the reliability of the estimate." },
+    ],
+  });
+}
+
+for (const [loc, note] of [["Face", "head and neck"], ["Finger", "fingers"], ["Ankle", "ankles"], ["Foot", "feet"]] as const) {
+  const input = { ...BASE, location: loc };
+  GUIDES.push({
+    slug: `${loc.toLowerCase()}-tattoo`, kind: "location",
+    title: `${loc} Tattoo Removal Cost & Sessions`,
+    h1: `How much does ${loc.toLowerCase()} tattoo removal cost?`,
+    description: `Estimated cost, sessions and timeline for tattoo removal on the ${loc.toLowerCase()}, with comparison to other body locations.`,
+    intro: `Body location affects how many sessions removal takes. This page estimates a medium professional black tattoo on the ${loc.toLowerCase()}.`,
+    input, varyLabel: "Body location",
+    rows: ["Arm", "Torso", loc].filter((v, i, a) => a.indexOf(v) === i).map((l) => ({ label: l, input: { ...input, location: l } })),
+    why: `In the Kirby-Desai scale, location matters because blood flow and skin differ across the body. Tattoos on ${note} score differently from tattoos on the trunk or upper limbs. Our model currently adds sessions only for finger, foot and ankle; trunk and limb differences are not yet modelled.`,
+    faq: [
+      { q: `How many sessions for a ${loc.toLowerCase()} tattoo?`, a: `Our estimate is ${calculateEstimate(input).sessionsLow} to ${calculateEstimate(input).sessionsHigh} sessions for a medium professional black tattoo.` },
+      { q: "Is this a quote?", a: "No. Only a clinic can quote after examining your tattoo." },
+    ],
+  });
+}
+
+{
+  const input = { ...BASE, coverup: true };
+  GUIDES.push({
+    slug: "cover-up-tattoo", kind: "coverup",
+    title: "Tattoo Removal Cost Before a Cover-Up: Fading vs Full Removal",
+    h1: "How much does it cost to fade a tattoo for a cover-up?",
+    description: "Estimate the cost of fading an old tattoo for a cover-up versus full removal, with sessions and timeline.",
+    intro: "Fading for a cover-up usually takes fewer sessions than full removal, so it can cost much less. Below is our full-removal estimate for a layered tattoo, shown next to a standard tattoo.",
+    input, varyLabel: "Tattoo type",
+    rows: [{ label: "Standard tattoo", input: BASE }, { label: "Cover-up (layered)", input }],
+    why: "A tattoo that has been covered up has layered ink, which adds sessions in the Kirby-Desai scale. If your goal is only to fade it enough for a new design, many people need about three to five sessions rather than a full course, but your artist and clinic should advise.",
+    faq: [
+      { q: "How many sessions to fade for a cover-up?", a: "Fading often takes about three to five sessions, while full removal often takes ten to twelve." },
+      { q: "Should I pay per session or buy a package?", a: "Per-session pricing suits fading. For full removal a package is often cheaper overall, but check what counts as a session." },
+    ],
+  });
+}
+
+export const usd = (n: number) => "$" + n.toLocaleString("en-US");
+export function est(i: EstimateInput): Estimate { return calculateEstimate(i); }

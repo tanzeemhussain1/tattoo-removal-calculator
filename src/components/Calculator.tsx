@@ -34,15 +34,17 @@ const usd = (n: number) => "$" + n.toLocaleString("en-US");
 const fieldCls = "w-full rounded-lg border border-line bg-white px-3 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary";
 const labelCls = "mb-1.5 block text-sm font-semibold";
 
-export default function Calculator() {
-  const [size, setSize] = useState("");
-  const [colors, setColors] = useState<string[]>([]);
-  const [location, setLocation] = useState("");
+export type CalcInitial = { size?: string; colors?: string[]; location?: string; state?: string; coverup?: string };
+
+export default function Calculator({ initial = {} }: { initial?: CalcInitial }) {
+  const [size, setSize] = useState(initial.size ?? "");
+  const [colors, setColors] = useState<string[]>(initial.colors ?? []);
+  const [location, setLocation] = useState(initial.location ?? "");
   const [age, setAge] = useState("");
   const [skin, setSkin] = useState("");
   const [professional, setProfessional] = useState("");
-  const [coverup, setCoverup] = useState("");
-  const [state, setState] = useState("");
+  const [coverup, setCoverup] = useState(initial.coverup ?? "");
+  const [state, setState] = useState(initial.state ?? "");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [result, setResult] = useState<Estimate | null>(null);
 

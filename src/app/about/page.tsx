@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { Prose } from "@/components/Site";
+export const metadata: Metadata = { title: "About & Methodology", description: "Who runs this site, how the estimates are built, and what they do not cover.", alternates: { canonical: "/about" } };
+export default function Page() {
+  return (
+    <Prose title="About and methodology" updated="December 2026">
+      <p>Tattoo Removal Cost Calculator is an independent decision-support tool. We are not a clinic, we do not perform removal, and our goal is to help you understand what a clinic quote should roughly look like and why.</p>
+      <h2>How the estimate works</h2>
+      <ul>
+        <li><strong>Sessions:</strong> start from a baseline and adjust for the factors in the Kirby-Desai scale (skin type, location, ink colors, ink amount, scarring and layering). We show a range of about two sessions either side.</li>
+        <li><strong>Price per session:</strong> a size-based rate, scaled by a state adjustment. The base rates are our own midpoints of publicly reported price ranges, not a clinic price list.</li>
+        <li><strong>Total cost:</strong> price per session times the session range, with a 10% price margin.</li>
+        <li><strong>Timeline:</strong> sessions are spaced about 6 to 8 weeks apart.</li>
+      </ul>
+      <h2>Limits you should know about</h2>
+      <ul>
+        <li>This is a simplified educational model, not the clinical scale itself.</li>
+        <li>State adjustments are currently available for CA, NY, FL, TX and IL; everything else uses a US average.</li>
+        <li>Consultation fees, aftercare and extra sessions are not included.</li>
+        <li>The content has not been reviewed by a named medical professional. We say so rather than imply otherwise.</li>
+      </ul>
+      <h2>Sources</h2>
+      <ul>
+        <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2923953/" rel="noopener noreferrer" target="_blank">Kirby and Desai, A Clinical Scale for Predicting Tattoo Removal Sessions (2009)</a></li>
+        <li><a href="https://www.plasticsurgery.org/cosmetic-procedures/tattoo-removal/cost" rel="noopener noreferrer" target="_blank">American Society of Plastic Surgeons: tattoo removal cost</a></li>
+        <li><a href="https://www.realself.com/laser-tattoo-removal/cost" rel="noopener noreferrer" target="_blank">RealSelf: laser tattoo removal cost</a></li>
+      </ul>
+      <h2>Corrections and contact</h2>
+      <p>Found a mistake or want your clinic considered for the clinic directory? Email <a href="mailto:hello@tanzeemhussain.com">hello@tanzeemhussain.com</a>.</p>
+    </Prose>
+  );
+}
