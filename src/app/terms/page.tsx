@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Prose } from "@/components/Site";
-export const metadata: Metadata = { title: "Terms of Use", description: "Terms of use for tattooremovalcalculator.com.", alternates: { canonical: "/terms" } };
+export const metadata: Metadata = { title: "Terms of Use", description: "Terms of use for tattooremovalcalculator.com: educational estimates only, no medical advice, third-party clinic links and liability.", alternates: { canonical: "/terms" } };
 export default function Page() {
   return (
     <Prose title="Terms of Use" updated="December 12, 2026">

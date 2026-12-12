@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Prose } from "@/components/Site";
-export const metadata: Metadata = { title: "Medical Disclaimer", description: "Medical and pricing disclaimer for tattooremovalcalculator.com.", alternates: { canonical: "/disclaimer" } };
+export const metadata: Metadata = { title: "Medical Disclaimer", description: "Medical and pricing disclaimer for tattooremovalcalculator.com: estimates are educational, not a quote or medical advice.", alternates: { canonical: "/disclaimer" } };
 export default function Page() {
   return (
     <Prose title="Medical Disclaimer" updated="December 12, 2026">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Prose } from "@/components/Site";
-export const metadata: Metadata = { title: "Privacy Policy", description: "How tattooremovalcalculator.com handles your information.", alternates: { canonical: "/privacy-policy" } };
+export const metadata: Metadata = { title: "Privacy Policy", description: "How tattooremovalcalculator.com handles your information, what the calculator stores, and what we collect when you visit.", alternates: { canonical: "/privacy-policy" } };
 export default function Page() {
   return (
     <Prose title="Privacy Policy" updated="December 12, 2026">

@@ -47,7 +47,7 @@ for (const s of sizes) {
   const nm = sizeName[s].toLowerCase();
   GUIDES.push({
     slug: `${slugSize[s]}-tattoo`, kind: "size",
-    title: `${sizeName[s]} Tattoo Removal Cost: Price, Sessions & Timeline`,
+    title: `${sizeName[s]} Tattoo Removal Cost: Price & Sessions`,
     h1: `How much does ${nm} tattoo removal cost?`,
     description: `Estimated cost, sessions and timeline to remove a ${SIZE_LABEL[s]} tattoo, compared across states. Free calculator.`,
     intro: `A ${SIZE_LABEL[s]} tattoo is priced from a size-based rate per session. Below is our estimate for a professional black-ink tattoo on the arm, with a comparison across states.`,
@@ -101,7 +101,7 @@ for (const [loc, note] of [["Face", "head and neck"], ["Finger", "fingers"], ["A
   const input = { ...BASE, coverup: true };
   GUIDES.push({
     slug: "cover-up-tattoo", kind: "coverup",
-    title: "Tattoo Removal Cost Before a Cover-Up: Fading vs Full Removal",
+    title: "Cover-Up Tattoo Removal Cost: Fading vs Full Removal",
     h1: "How much does it cost to fade a tattoo for a cover-up?",
     description: "Estimate the cost of fading an old tattoo for a cover-up versus full removal, with sessions and timeline.",
     intro: "Fading for a cover-up usually takes fewer sessions than full removal, so it can cost much less. Below is our full-removal estimate for a layered tattoo, shown next to a standard tattoo.",
@@ -145,7 +145,7 @@ const topicBase = (slug: string, title: string, h1: string, description: string,
   GUIDES.push({ slug, kind: "topic", title, h1, description, intro, input, varyLabel, rows, why, faq });
 
 topicBase("laser-tattoo-removal-cost",
-  "Laser Tattoo Removal Cost: Price per Session & Total (Calculator)",
+  "Laser Tattoo Removal Cost: Price per Session & Total",
   "How much does laser tattoo removal cost?",
   "Laser tattoo removal cost by size: price per session, total cost, number of sessions and timeline. Free calculator with a clear explanation of why.",
   "Laser is the standard method for removing tattoos, and its price depends mostly on tattoo size and how many sessions you need. Most sources put laser removal at roughly $200 to $500 per session, with the American Society of Plastic Surgeons reporting a higher national average of about $700. Below is our estimate by size for a professional black tattoo.",
@@ -170,7 +170,7 @@ topicBase("tattoo-removal-cost-per-session",
   "Tattoo size", sizes.map((s) => ({ label: sizeName[s], input: { ...BASE, size: s } })), BASE);
 
 topicBase("how-many-sessions-to-remove-a-tattoo",
-  "How Many Sessions Does Tattoo Removal Take? Estimate by Factor",
+  "How Many Sessions Does Tattoo Removal Take?",
   "How many sessions does it take to remove a tattoo?",
   "How many laser sessions tattoo removal usually takes, and how skin type, ink color, size and layering change the number.",
   "Most tattoos need roughly 8 to 12 sessions, but the range is wide. The Kirby-Desai study of laser removal found a range of about 3 to 20 sessions depending on skin type, location, ink colors, ink amount, scarring and layering.",
