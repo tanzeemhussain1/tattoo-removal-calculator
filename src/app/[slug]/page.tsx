@@ -5,6 +5,9 @@ import Calculator from "@/components/Calculator";
 import { SiteHeader, SiteFooter } from "@/components/Site";
 import { GUIDES, est, usd } from "@/lib/guides";
 
+const REMERY_GUIDES = ["tattoo-removal-cost-per-session", "laser-tattoo-removal-cost"];
+const REMERY_ROWS: [string, string][] = [["Extra small (under 1 sq in)", "$221"], ["Small (under 4 sq in)", "$328"], ["Medium (under 9 sq in)", "$428"], ["Large (under 16 sq in)", "$550"], ["Extra large (17 to 25 sq in)", "$650"], ["Extra extra large (25 to 88 sq in)", "$743"]];
+
 export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.path })); }
 export const dynamicParams = false;
 
@@ -58,6 +61,20 @@ export default function Guide({ params }: { params: { slug: string } }) {
             </tbody>
           </table>
         </div>
+
+        {REMERY_GUIDES.includes(g.path) && (
+          <section className="mt-10">
+            <h2 className="text-2xl font-bold">What one national chain publishes</h2>
+            <p className="mt-2 text-gray-600">Removery, a national tattoo removal chain, lists these pay-as-you-go prices per session on its <a className="underline" href="https://removery.com/laser-tattoo-removal-cost-guide/price-per-session" rel="noopener">price-per-session page</a> (read December 12, 2026). The page lists no location differences and says prices exclude fees and taxes.</p>
+            <div className="mt-3 overflow-x-auto rounded-xl border border-line">
+              <table className="w-full min-w-[20rem] text-left text-sm">
+                <thead className="bg-section"><tr><th className="p-3">Size (Removery)</th><th className="p-3">Per session</th></tr></thead>
+                <tbody>{REMERY_ROWS.map((r) => (<tr key={r[0]} className="border-t border-line"><td className="p-3">{r[0]}</td><td className="p-3">{r[1]}</td></tr>))}</tbody>
+              </table>
+            </div>
+            <p className="mt-2 text-sm text-gray-500">This is one chain&apos;s price list, not a market average, and its size bands differ slightly from ours. Our estimates use planning midpoints across several published sources (see <Link className="underline" href="/about">how we estimate</Link>), so they will not match any single clinic. Get at least two quotes.</p>
+          </section>
+        )}
 
         <h2 className="mt-10 text-2xl font-bold">Why the estimate looks like this</h2>
         <p className="mt-2 text-gray-600">{g.why}</p>
