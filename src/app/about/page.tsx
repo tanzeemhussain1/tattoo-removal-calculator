@@ -20,6 +20,7 @@ export default function Page() {
         <li>Clinics often price by size (for example by square inch), so we scale our rate by size band: extra small $170, small $250, medium $350, large $600, extra large $800. The smallest and largest bands fall outside the $200 to $500 range because that range describes a typical session, not every size.</li>
       </ul>
       <p>State adjustments (California +7%, New York +3%, Illinois -3%, Florida -7%, Texas -10%) are our own assumptions and are not measured from a dataset. Published state averages we found are total-treatment figures that mix tattoo sizes and session counts, so they cannot be converted into per-session adjustments reliably. Treat state differences as rough, and check local quotes.</p>
+      <p>In a December 2026 check of published prices, Removery lists the same pay-per-session total for a small tattoo (12 sessions, $3,768, about $314 a session) on its Houston, Chicago, Miami and Los Angeles location pages, so that chain does not publish different prices by state. One independent Manhattan dermatology practice publishes $800 per session for tattoos under 20 cm². That is a handful of data points, not a dataset, so it does not support changing the adjustments above.</p>
       <h2>Limits you should know about</h2>
       <ul>
         <li>This is a simplified educational model, not the clinical scale itself.</li>
