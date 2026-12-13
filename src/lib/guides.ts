@@ -56,7 +56,7 @@ for (const s of sizes) {
     why: "Size sets the price per session and adds sessions for larger pieces. Ink colors, skin type, body location and layering then adjust the session count using the Kirby-Desai factors.",
     faq: [
       { q: `How many sessions does a ${nm} tattoo need?`, a: `Our estimate for a professional black tattoo is ${calculateEstimate(input).sessionsLow} to ${calculateEstimate(input).sessionsHigh} sessions, spaced about 6 to 8 weeks apart.` },
-      { q: "Can the cost be lower?", a: "Black ink on a fair skin type responds fastest. Colored ink, darker skin, hands, feet and layering can raise the session count." },
+      { q: "Can the cost be lower?", a: "On the Kirby-Desai scale, black-only ink and lighter skin types score the fewest points. Colored ink, darker skin types, locations farther from the heart (such as hands and feet) and layering add points and sessions." },
     ],
   });
 }
@@ -71,15 +71,15 @@ for (const c of ["Black", "Red", "Blue", "Green", "Yellow"]) {
     intro: `Ink color changes how many sessions removal usually takes. This page estimates a medium professional ${c.toLowerCase()} tattoo on the arm and compares it with other colors.`,
     input, varyLabel: "Ink color",
     rows: ["Black", "Red", "Blue", "Green", "Yellow"].map((k) => ({ label: k, input: { ...input, colors: [k] } })),
-    why: "Black absorbs all common laser wavelengths and fades fastest. Other colors often need different wavelengths and more sessions, which raises the total. Multi-colored tattoos are harder to estimate.",
+    why: "The Kirby-Desai scale gives the fewest points to black-only ink and the most to multi-colored tattoos, and more points means more sessions, which raises the total. Multi-colored tattoos are harder to estimate.",
     faq: [
-      { q: `Is ${c.toLowerCase()} ink harder to remove than black?`, a: c === "Black" ? "Black is generally the easiest color to remove." : `In our model ${c.toLowerCase()} adds sessions compared with black, so the total is higher.` },
+      { q: `Is ${c.toLowerCase()} ink harder to remove than black?`, a: c === "Black" ? "On the Kirby-Desai scale black-only ink scores the fewest points, which means the fewest sessions." : `In our model ${c.toLowerCase()} adds sessions compared with black, so the total is higher.` },
       { q: "What about several colors?", a: "Use the calculator and select every color. Multi-color tattoos lower the reliability of the estimate." },
     ],
   });
 }
 
-const locDelta: Record<string, string> = { Face: "usually need about 3 fewer sessions", Finger: "usually need about 1 more session", Ankle: "usually need about 1 more session", Foot: "usually need about 1 more session" };
+const locDelta: Record<string, string> = { Face: "score about 3 points lower on the Kirby-Desai scale than an upper arm or thigh, which is roughly 3 fewer sessions", Finger: "score about 1 point higher on the Kirby-Desai scale than an upper arm or thigh, which is roughly 1 more session", Ankle: "score about 1 point higher on the Kirby-Desai scale than an upper arm or thigh, which is roughly 1 more session", Foot: "score about 1 point higher on the Kirby-Desai scale than an upper arm or thigh, which is roughly 1 more session" };
 for (const [loc, note] of [["Face", "head and neck"], ["Finger", "fingers"], ["Ankle", "ankles"], ["Foot", "feet"]] as const) {
   const input = { ...BASE, location: loc };
   GUIDES.push({ path: "",
@@ -105,13 +105,13 @@ for (const [loc, note] of [["Face", "head and neck"], ["Finger", "fingers"], ["A
     title: "Cover-Up Tattoo Removal Cost: Fading vs Full Removal",
     h1: "How much does it cost to fade a tattoo for a cover-up?",
     description: "Estimate the cost of fading an old tattoo for a cover-up versus full removal, with sessions and timeline.",
-    intro: "Fading for a cover-up usually takes fewer sessions than full removal, so it can cost much less. Below is our full-removal estimate for a layered tattoo, shown next to a standard tattoo.",
+    intro: "Fading for a cover-up may take fewer sessions than full removal, which can lower the cost. Below is our full-removal estimate for a layered tattoo, shown next to a standard tattoo.",
     input, varyLabel: "Tattoo type",
     rows: [{ label: "Standard tattoo", input: BASE }, { label: "Cover-up (layered)", input }],
     why: "A tattoo that has been covered up has layered ink, which adds sessions in the Kirby-Desai scale. If your goal is only to fade it enough for a new design, you may need fewer sessions than a full course, but there is no standard number, so your artist and clinic should advise.",
     faq: [
       { q: "How many sessions to fade for a cover-up?", a: "There is no standard number. You stop once the tattoo is light enough for your artist to cover, so it depends on the tattoo and the new design. Ask your artist and clinic." },
-      { q: "Should I pay per session or buy a package?", a: "Per-session pricing suits fading. For full removal a package is often cheaper overall, but check what counts as a session." },
+      { q: "Should I pay per session or buy a package?", a: "Per-session pricing suits fading. For full removal a package can be cheaper overall, but check what counts as a session." },
     ],
   });
 }
@@ -154,7 +154,7 @@ topicBase("laser-tattoo-removal-cost",
   [
     { q: "How much is laser tattoo removal per session?", a: `Our estimate for a medium tattoo is $${calculateEstimate(BASE).perSessionCost} per session at the US average. Small tattoos cost less and large ones more.` },
     { q: "Is laser the only way to remove a tattoo?", a: "No, but it is the most common. This calculator only estimates laser removal." },
-    { q: "Does insurance cover tattoo removal?", a: "Tattoo removal is usually considered cosmetic and is generally not covered, but check your plan." },
+    { q: "Does insurance cover tattoo removal?", a: "Tattoo removal is often treated as cosmetic, so coverage is unlikely, but ask your insurer." },
   ],
   "Tattoo size", sizes.map((s) => ({ label: sizeName[s], input: { ...BASE, size: s } })), BASE);
 
@@ -163,9 +163,9 @@ topicBase("tattoo-removal-cost-per-session",
   "How much does tattoo removal cost per session?",
   "Price per session for laser tattoo removal by tattoo size, and how that adds up over a full course.",
   "Clinics usually price removal per session or as a package. Per-session prices depend mainly on the size of the tattoo.",
-  "Per-session pricing suits fading for a cover-up. For full removal, a package often costs less overall, but check what counts as one session and what happens if you need extra ones.",
+  "Per-session pricing suits fading for a cover-up. For full removal, a package can cost less overall, but check what counts as one session and what happens if you need extra ones.",
   [
-    { q: "Is it cheaper to pay per session or buy a package?", a: "For complete removal a package is often cheaper overall; for fading before a cover-up, per-session pricing is often better. Compare the total, not just the per-session price." },
+    { q: "Is it cheaper to pay per session or buy a package?", a: "Packages can lower the total for full removal, and per-session pricing can suit fading before a cover-up, but it depends on the clinic. Compare the total, not just the per-session price." },
     { q: "What counts as one session?", a: "It varies by clinic. Ask whether passes, areas or time define a session." },
   ],
   "Tattoo size", sizes.map((s) => ({ label: sizeName[s], input: { ...BASE, size: s } })), BASE);
@@ -177,8 +177,8 @@ topicBase("how-many-sessions-to-remove-a-tattoo",
   "A 2015 clinical review says an average of 7 to 10 treatments are often needed, but the range is wide. The Kirby-Desai scale scores skin type, location, ink colors, ink amount, scarring and layering.",
   "Our estimate starts from a baseline and adds sessions for larger tattoos, professional ink, colored ink, difficult locations and layering. Sessions are spaced about 6 to 8 weeks apart.",
   [
-    { q: "How long between sessions?", a: "About 6 to 8 weeks, so skin can heal and the body can clear the broken-up ink." },
-    { q: "Can I speed it up?", a: "Not safely. Treating too often raises the risk of scarring and pigment changes." },
+    { q: "How long between sessions?", a: "A 2015 clinical review says treatments can be repeated approximately every 8 weeks, with studies using 6 to 12 weeks. Our estimates use 6 to 8 weeks per session." },
+    { q: "Can I speed it up?", a: "The American Academy of Dermatology says time between treatments is necessary, because skin needs to heal and the body needs time to flush out the ink. Ask your provider before shortening any interval." },
   ],
   "Ink color", ["Black", "Red", "Blue", "Green", "Yellow"].map((k) => ({ label: k, input: { ...BASE, colors: [k] } })), BASE);
 
