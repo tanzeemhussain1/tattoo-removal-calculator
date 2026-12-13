@@ -2,14 +2,17 @@
 import { useMemo, useState } from "react";
 import { calculateEstimate, type Estimate, type Size } from "@/lib/calculator-engine";
 
-const SIZES: { v: Size; label: string }[] = [
-  { v: "XS", label: "Extra small (under 1 sq in, about a coin)" },
-  { v: "Small", label: "Small (1-4 sq in, about a matchbook)" },
-  { v: "Medium", label: "Medium (4-9 sq in, credit card to palm)" },
-  { v: "Large", label: "Large (9-25 sq in, bigger than a palm)" },
-  { v: "XL", label: "Extra large (over 25 sq in, sleeve or back piece)" },
+const SIZES: { v: Size; label: string; range: string; hint: string }[] = [
+  { v: "XS", label: "Extra small", range: "Under 1 sq in", hint: "about a coin" },
+  { v: "Small", label: "Small", range: "1 to 4 sq in", hint: "about a matchbook" },
+  { v: "Medium", label: "Medium", range: "4 to 9 sq in", hint: "credit card to palm" },
+  { v: "Large", label: "Large", range: "9 to 25 sq in", hint: "bigger than a palm" },
+  { v: "XL", label: "Extra large", range: "Over 25 sq in", hint: "sleeve or back piece" },
 ];
-const COLORS = ["Black", "Red", "Blue", "Green", "Yellow"];
+const COLORS: { name: string; hex: string }[] = [
+  { name: "Black", hex: "#0F172A" }, { name: "Red", hex: "#DC2626" }, { name: "Blue", hex: "#2563EB" },
+  { name: "Green", hex: "#16A34A" }, { name: "Yellow", hex: "#EAB308" },
+];
 const LOCATIONS = ["Arm", "Leg", "Torso", "Back", "Ankle", "Face", "Finger", "Foot"];
 const AGES = [
   { v: "5+yr", l: "More than 5 years old" },
@@ -33,6 +36,8 @@ const STATES = [
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
 const fieldCls = "w-full rounded-lg border border-line bg-white px-3 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary";
 const labelCls = "mb-1.5 block text-sm font-semibold";
+const pillCls = (on: boolean) => `cursor-pointer rounded-xl border-2 px-3 py-2.5 text-left text-sm transition-colors ${on ? "border-primary bg-blue-50" : "border-line bg-white hover:border-gray-300"}`;
+const segCls = (on: boolean) => `flex-1 cursor-pointer rounded-lg border-2 px-3 py-2.5 text-center text-sm font-medium transition-colors ${on ? "border-primary bg-blue-50 text-primary" : "border-line bg-white hover:border-gray-300"}`;
 
 export type CalcInitial = { size?: string; colors?: string[]; location?: string; state?: string; coverup?: string };
 
@@ -82,26 +87,33 @@ export default function Calculator({ initial = {} }: { initial?: CalcInitial }) 
 
   return (
     <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-5 lg:items-start">
-      <form onSubmit={submit} noValidate className="rounded-2xl border border-line bg-white p-6 sm:p-8 lg:col-span-3">
+      <form onSubmit={submit} noValidate className="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-8 lg:col-span-3">
         <div className="grid gap-5 sm:grid-cols-2">
-          <div className="sm:col-span-2">
-            <label className={labelCls} htmlFor="size">Tattoo size *</label>
-            <select id="size" className={fieldCls} value={size} onChange={(e) => setSize(e.target.value)}>
-              <option value="">Select size</option>
-              {SIZES.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}
-            </select>
+          <fieldset className="sm:col-span-2">
+            <legend className={labelCls}>Tattoo size *</legend>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {SIZES.map((z) => (
+                <label key={z.v} className={pillCls(size === z.v)}>
+                  <input type="radio" name="size" value={z.v} checked={size === z.v} onChange={() => setSize(z.v)} className="sr-only" />
+                  <span className="block font-semibold">{z.label}</span>
+                  <span className="block text-xs text-gray-500">{z.range}, {z.hint}</span>
+                </label>
+              ))}
+            </div>
             <p className="mt-1 text-sm text-gray-500">Measure length times width in inches. Body tattoos only.</p>
             {size === "XL" && <p className="mt-1 text-sm text-amber-700">Very large pieces vary a lot, so treat this as a rough range and get a clinic quote.</p>}
             <Err k="size" />
-          </div>
+          </fieldset>
 
           <fieldset className="sm:col-span-2">
             <legend className={labelCls}>Ink colors * <span className="font-normal text-gray-500">(select all that apply)</span></legend>
             <div className="flex flex-wrap gap-2">
               {COLORS.map((c) => (
-                <button type="button" key={c} onClick={() => toggleColor(c)} aria-pressed={colors.includes(c)}
-                  className={`rounded-full border px-4 py-2 text-sm font-medium ${colors.includes(c) ? "border-primary bg-primary text-white" : "border-line bg-white"}`}>
-                  {c}
+                <button type="button" key={c.name} onClick={() => toggleColor(c.name)} aria-pressed={colors.includes(c.name)}
+                  className={`flex items-center gap-2 rounded-full border-2 px-4 py-2 text-sm font-medium transition-colors ${colors.includes(c.name) ? "border-primary bg-blue-50 text-primary" : "border-line bg-white hover:border-gray-300"}`}>
+                  <span aria-hidden="true" className="inline-block h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: c.hex }} />
+                  {c.name}
+                  {colors.includes(c.name) && <span aria-hidden="true">✓</span>}
                 </button>
               ))}
             </div>
@@ -146,25 +158,23 @@ export default function Calculator({ initial = {} }: { initial?: CalcInitial }) 
             <Err k="state" />
           </div>
 
-          <div>
-            <label className={labelCls} htmlFor="pro">Professionally done? *</label>
-            <select id="pro" className={fieldCls} value={professional} onChange={(e) => setProfessional(e.target.value)}>
-              <option value="">Select</option>
-              <option value="yes">Yes, a tattoo studio</option>
-              <option value="no">No, amateur or homemade</option>
-            </select>
+          <fieldset>
+            <legend className={labelCls}>Who did the tattoo? *</legend>
+            <div className="flex gap-2">
+              <label className={segCls(professional === "yes")}><input type="radio" name="pro" className="sr-only" checked={professional === "yes"} onChange={() => setProfessional("yes")} />Tattoo studio</label>
+              <label className={segCls(professional === "no")}><input type="radio" name="pro" className="sr-only" checked={professional === "no"} onChange={() => setProfessional("no")} />Amateur or homemade</label>
+            </div>
             <Err k="professional" />
-          </div>
+          </fieldset>
 
-          <div>
-            <label className={labelCls} htmlFor="cover">Is it a cover-up? *</label>
-            <select id="cover" className={fieldCls} value={coverup} onChange={(e) => setCoverup(e.target.value)}>
-              <option value="">Select</option>
-              <option value="no">No</option>
-              <option value="yes">Yes, over an older tattoo</option>
-            </select>
+          <fieldset>
+            <legend className={labelCls}>Is it a cover-up? *</legend>
+            <div className="flex gap-2">
+              <label className={segCls(coverup === "no")}><input type="radio" name="cover" className="sr-only" checked={coverup === "no"} onChange={() => setCoverup("no")} />No</label>
+              <label className={segCls(coverup === "yes")}><input type="radio" name="cover" className="sr-only" checked={coverup === "yes"} onChange={() => setCoverup("yes")} />Yes, over an older tattoo</label>
+            </div>
             <Err k="coverup" />
-          </div>
+          </fieldset>
         </div>
 
         <button type="submit" className="mt-8 h-[52px] w-full rounded-lg bg-primary px-6 text-base font-semibold text-white hover:bg-blue-700">
@@ -175,6 +185,13 @@ export default function Calculator({ initial = {} }: { initial?: CalcInitial }) 
         </p>
       </form>
 
+      {result && (
+        <a href="#results" className="fixed inset-x-0 bottom-0 z-20 flex items-center justify-between border-t border-line bg-white px-4 py-3 shadow-[0_-4px_16px_rgba(15,23,42,0.08)] lg:hidden">
+          <span className="text-sm text-gray-500">Estimated total</span>
+          <span className="font-bold tabular-nums text-primary">{usd(result.totalCostLow)}-{usd(result.totalCostHigh)}</span>
+        </a>
+      )}
+
       <aside id="results" className="scroll-mt-4 lg:sticky lg:top-4 lg:col-span-2">
         {!result ? (
           <div className="rounded-2xl border border-dashed border-line bg-white p-6 text-center">
@@ -182,13 +199,13 @@ export default function Calculator({ initial = {} }: { initial?: CalcInitial }) 
             <p className="mt-1 text-sm text-gray-500">Answer all 8 questions and it updates instantly. {submitted ? "Some answers are still missing." : ""}</p>
           </div>
         ) : (
-          <div className="rounded-2xl border border-line bg-white p-6">
-            <h2 className="text-xl font-bold">Your estimate</h2>
-            <div className="mt-4 grid grid-cols-2 gap-3">
+          <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">Estimated total</h2>
+            <p className="mt-1 text-3xl font-bold tabular-nums text-primary sm:text-4xl">{usd(result.totalCostLow)}-{usd(result.totalCostHigh)}</p>
+            <div className="mt-4 grid grid-cols-3 gap-2">
               <Stat label="Per session" value={usd(result.perSessionCost)} />
               <Stat label="Sessions" value={`${result.sessionsLow}-${result.sessionsHigh}`} />
-              <div className="col-span-2"><Stat label="Estimated total" value={`${usd(result.totalCostLow)}-${usd(result.totalCostHigh)}`} /></div>
-              <div className="col-span-2"><Stat label="Timeline" value={`${result.timelineMonthsLow}-${result.timelineMonthsHigh} months`} /></div>
+              <Stat label="Timeline" value={`${result.timelineMonthsLow}-${result.timelineMonthsHigh} mo`} />
             </div>
             <p className="mt-4 rounded-lg bg-section p-3 text-sm">
               <strong>Estimate reliability: {result.reliabilityLabel}</strong> ({"★".repeat(result.reliabilityStars)}{"☆".repeat(5 - result.reliabilityStars)}). {result.reliabilityReason}
@@ -224,9 +241,9 @@ export default function Calculator({ initial = {} }: { initial?: CalcInitial }) 
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-line bg-white p-4">
-      <div className="text-sm text-gray-500">{label}</div>
-      <div className="mt-1 text-xl font-bold">{value}</div>
+    <div className="rounded-xl border border-line bg-white p-3">
+      <div className="text-xs text-gray-500">{label}</div>
+      <div className="mt-1 text-base font-bold tabular-nums sm:text-lg">{value}</div>
     </div>
   );
 }

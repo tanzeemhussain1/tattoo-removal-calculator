@@ -5,3 +5,5 @@
 :root { --primary:#2563EB; --section:#F8FAFC; --text:#111827; --border:#E5E7EB; }
 html { scroll-behavior: smooth; }
 body { background:#fff; color:var(--text); }
+
+table, td, th { font-variant-numeric: tabular-nums; }
