@@ -26,6 +26,7 @@ export function SiteFooter() {
           <Link href="/tattoo-removal-cost">Cost guides</Link>
           <Link href="/does-tattoo-removal-hurt">Pain &amp; aftercare</Link>
           <Link href="/kirby-desai-scale">Kirby-Desai scale</Link>
+          <Link href="/how-long-does-tattoo-removal-take">How long it takes</Link>
           <Link href="/find-a-clinic">Find a clinic</Link>
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/terms">Terms of Use</Link>
