@@ -92,7 +92,7 @@ export default function Home() {
               </details>
             ))}
           </div>
-          <p className="mt-4 text-sm text-gray-600">Read more: <Link className="text-primary underline" href="/how-long-does-tattoo-removal-take">how long tattoo removal takes</Link>, <Link className="text-primary underline" href="/does-tattoo-removal-hurt">pain and healing</Link> and the <Link className="text-primary underline" href="/kirby-desai-scale">Kirby-Desai scale</Link>.</p>
+          <p className="mt-4 text-sm text-gray-600">Read more: <Link className="text-primary underline" href="/how-long-does-tattoo-removal-take">how long tattoo removal takes</Link>, <Link className="text-primary underline" href="/does-tattoo-removal-hurt">pain and healing</Link> the <Link className="text-primary underline" href="/kirby-desai-scale">Kirby-Desai scale</Link> and <Link className="text-primary underline" href="/removery-cost">Removery package vs. pay-per-session pricing</Link>.</p>
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </section>
@@ -108,7 +108,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-4 pb-14"><div className="mx-auto max-w-3xl"><h2 className="text-2xl font-bold">Cost guides</h2><p className="mt-2 text-gray-600">Popular: <Link className="text-primary underline" href="/laser-tattoo-removal-cost">laser tattoo removal cost</Link>, <Link className="text-primary underline" href="/tattoo-removal-cost-per-session">cost per session</Link>, <Link className="text-primary underline" href="/tattoo-removal-sessions">how many sessions</Link>, <Link className="text-primary underline" href="/how-long-does-tattoo-removal-take">how long it takes</Link>. Browse estimates by <Link className="text-primary underline" href="/tattoo-removal-texas">state</Link>, <Link className="text-primary underline" href="/large-tattoo-removal-cost">size</Link>, <Link className="text-primary underline" href="/blue-ink-removal">ink color</Link> and more in our <Link className="text-primary underline" href="/tattoo-removal-cost">full guide list</Link>, or see <Link className="text-primary underline" href="/find-a-clinic">what to ask a clinic</Link>.</p></div></section>
+      <section className="px-4 pb-14"><div className="mx-auto max-w-3xl"><h2 className="text-2xl font-bold">Cost guides</h2><p className="mt-2 text-gray-600">Popular: <Link className="text-primary underline" href="/laser-tattoo-removal-cost">laser tattoo removal cost</Link>, <Link className="text-primary underline" href="/tattoo-removal-cost-per-session">cost per session</Link>, <Link className="text-primary underline" href="/tattoo-removal-sessions">how many sessions</Link>, <Link className="text-primary underline" href="/how-long-does-tattoo-removal-take">how long it takes</Link>, <Link className="text-primary underline" href="/removery-cost">Removery cost</Link>. Browse estimates by <Link className="text-primary underline" href="/tattoo-removal-texas">state</Link>, <Link className="text-primary underline" href="/large-tattoo-removal-cost">size</Link>, <Link className="text-primary underline" href="/blue-ink-removal">ink color</Link> and more in our <Link className="text-primary underline" href="/tattoo-removal-cost">full guide list</Link>, or see <Link className="text-primary underline" href="/find-a-clinic">what to ask a clinic</Link>.</p></div></section>
       <SiteFooter />
     </main>
   );

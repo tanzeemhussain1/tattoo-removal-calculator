@@ -65,7 +65,7 @@ export default function Guide({ params }: { params: { slug: string } }) {
         {REMERY_GUIDES.includes(g.path) && (
           <section className="mt-10">
             <h2 className="text-2xl font-bold">What one national chain publishes</h2>
-            <p className="mt-2 text-gray-600">Removery, a national tattoo removal chain, lists these pay-as-you-go prices per session on its <a className="underline" href="https://removery.com/laser-tattoo-removal-cost-guide/price-per-session" rel="noopener">price-per-session page</a> (read December 12, 2026). The page lists no location differences and says prices exclude fees and taxes.</p>
+            <p className="mt-2 text-gray-600">Removery, a national tattoo removal chain, lists these pay-as-you-go prices per session on its <a className="underline" href="https://removery.com/laser-tattoo-removal-cost-guide/price-per-session" rel="noopener">price-per-session page</a> (read December 12, 2026; <Link className="underline" href="/removery-cost">full Removery cost breakdown</Link>). The page lists no location differences and says prices exclude fees and taxes.</p>
             <div className="mt-3 overflow-x-auto rounded-xl border border-line">
               <table className="w-full min-w-[20rem] text-left text-sm">
                 <thead className="bg-section"><tr><th className="p-3">Size (Removery)</th><th className="p-3">Per session</th></tr></thead>
