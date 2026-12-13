@@ -47,10 +47,17 @@ export default function Page() {
         <p className="mt-2 text-gray-600">The American Academy of Dermatology recommends a board-certified dermatologist, who can assess your health and skin. Pregnant or breastfeeding women should not be treated, and a healthy immune system is needed for the treatment to work.</p>
 
         <h2 className="mt-10 text-2xl font-bold">What it costs and how long it takes</h2>
-        <p className="mt-2 text-gray-600">Most tattoos need several sessions, because one treatment cannot break down all the ink and the body clears the particles gradually. See <Link className="text-primary underline" href="/tattoo-removal-sessions">how many sessions you may need</Link>, the <Link className="text-primary underline" href="/laser-tattoo-removal-cost">cost of laser removal</Link>, or <Link className="text-primary underline" href="/">estimate your own tattoo</Link>.</p>
+        <p className="mt-2 text-gray-600">Most tattoos need several sessions, because one treatment cannot break down all the ink and the body clears the particles gradually (<Link className="text-primary underline" href="/kirby-desai-scale">the Kirby-Desai scale</Link> predicts how many). See <Link className="text-primary underline" href="/tattoo-removal-sessions">how many sessions you may need</Link>, the <Link className="text-primary underline" href="/laser-tattoo-removal-cost">cost of laser removal</Link>, or <Link className="text-primary underline" href="/">estimate your own tattoo</Link>.</p>
 
         <h2 className="mt-10 text-2xl font-bold">Questions</h2>
         {FAQ.map((f) => (<div key={f.q} className="mt-4"><h3 className="font-semibold">{f.q}</h3><p className="mt-1 text-gray-600">{f.a}</p></div>))}
+        <section className="mt-10 border-t border-line pt-6">
+          <h2 className="text-lg font-bold">Sources</h2>
+          <ul className="mt-2 list-disc pl-5 text-sm text-gray-600">
+            <li><a className="underline" href={SRC} rel="noopener">American Academy of Dermatology: Laser tattoo removal</a></li>
+          </ul>
+          <p className="mt-3 text-sm text-gray-500">Last updated December 13, 2026. This page will be expanded with details on cooling, blister care and wound care once they are checked against dermatology society and peer-reviewed sources. Educational information, not medical advice.</p>
+        </section>
       </article>
       <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

@@ -24,6 +24,8 @@ export function SiteFooter() {
         <nav className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
           <Link href="/about">About &amp; methodology</Link>
           <Link href="/tattoo-removal-cost">Cost guides</Link>
+          <Link href="/does-tattoo-removal-hurt">Pain &amp; aftercare</Link>
+          <Link href="/kirby-desai-scale">Kirby-Desai scale</Link>
           <Link href="/find-a-clinic">Find a clinic</Link>
           <Link href="/privacy-policy">Privacy Policy</Link>
           <Link href="/terms">Terms of Use</Link>

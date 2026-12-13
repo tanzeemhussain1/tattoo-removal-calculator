@@ -39,18 +39,18 @@ export default function Page() {
         {TABLES.map((t) => (
           <section key={t.title} className="mt-8">
             <h2 className="text-xl font-bold">{t.title}</h2>
-            <table className="mt-2 w-full text-left text-sm"><thead><tr className="border-b border-line"><th className="py-2 pr-4">Category</th><th className="py-2">Points</th></tr></thead>
-              <tbody>{t.rows.map(([l, p]) => (<tr key={l} className="border-b border-line"><td className="py-2 pr-4">{l}</td><td className="py-2">{p}</td></tr>))}</tbody></table>
+            <div className="overflow-x-auto"><table className="mt-2 w-full min-w-[20rem] text-left text-sm"><thead><tr className="border-b border-line"><th className="py-2 pr-4">Category</th><th className="py-2">Points</th></tr></thead>
+              <tbody>{t.rows.map(([l, p]) => (<tr key={l} className="border-b border-line"><td className="py-2 pr-4">{l}</td><td className="py-2">{p}</td></tr>))}</tbody></table></div>
           </section>
         ))}
         <h2 className="mt-10 text-2xl font-bold">Worked example</h2>
         <p className="mt-2 text-gray-600">A professional tattoo in mostly black ink with some red (2), on the upper arm (4), on skin type II (2), with a significant amount of ink (4), no scar (0) and no layering (0) scores 12, so about 12 sessions. A small amateur black tattoo on the upper trunk of skin type II scores 2 + 2 + 1 + 1 = 6.</p>
         <h2 className="mt-10 text-2xl font-bold">How our calculator uses it</h2>
         <p className="mt-2 text-gray-600">We use the same factors but start from a baseline and adjust, so our session numbers will not always equal a hand-calculated Kirby-Desai total. Try it with your own tattoo, then compare with what a clinic tells you.</p>
-        <p className="mt-4"><Link className="text-primary underline" href="/">Use the tattoo removal cost calculator</Link> or read <Link className="text-primary underline" href="/tattoo-removal-sessions">how many sessions removal takes</Link>.</p>
+        <p className="mt-4"><Link className="text-primary underline" href="/">Use the tattoo removal cost calculator</Link> read <Link className="text-primary underline" href="/tattoo-removal-sessions">how many sessions removal takes</Link>, or see <Link className="text-primary underline" href="/does-tattoo-removal-hurt">what removal feels like and how to care for the skin</Link>.</p>
         <h2 className="mt-10 text-2xl font-bold">Questions</h2>
         {FAQ.map((f) => (<div key={f.q} className="mt-4"><h3 className="font-semibold">{f.q}</h3><p className="mt-1 text-gray-600">{f.a}</p></div>))}
-        <p className="mt-8 text-sm text-gray-500">Source: Kirby W, Desai A, et al., &quot;The Kirby-Desai scale: a proposed scale to assess tattoo-removal treatments&quot; (J Clin Aesthet Dermatol, 2009), <a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2923953/" rel="noopener">full text</a>. Educational information, not medical advice.</p>
+        <h2 className="mt-10 text-lg font-bold">Sources</h2><p className="mt-2 text-sm text-gray-500">Last updated December 13, 2026. Source: Kirby W, Desai A, et al., &quot;The Kirby-Desai scale: a proposed scale to assess tattoo-removal treatments&quot; (J Clin Aesthet Dermatol, 2009), <a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2923953/" rel="noopener">full text</a>. Educational information, not medical advice.</p>
       </article>
       <SiteFooter />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
