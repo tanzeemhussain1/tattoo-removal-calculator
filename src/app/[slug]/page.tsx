@@ -61,6 +61,14 @@ export default function Guide({ params }: { params: { slug: string } }) {
 
         <h2 className="mt-10 text-2xl font-bold">Why the estimate looks like this</h2>
         <p className="mt-2 text-gray-600">{g.why}</p>
+        <h3 className="mt-6 text-lg font-semibold">How this estimate is built</h3>
+        <ol className="mt-2 list-decimal space-y-1 pl-5 text-gray-700">
+          <li>Start from a baseline of 6 sessions (a small, amateur, black tattoo on an upper arm or thigh, older than 5 years, on light skin).</li>
+          {e.whyFactors.map((f) => (<li key={f.name}><strong>{f.name} ({f.impact}).</strong> {f.reason}</li>))}
+          <li>Show a range of plus or minus 2 sessions, because the Kirby-Desai study found individual results vary by roughly that much.</li>
+          <li>Price per session comes from the size band ({usd(e.perSessionCost)} here), then total cost is that price (plus or minus 10%) times the session range.</li>
+        </ol>
+        <p className="mt-3 text-sm text-gray-500">The factors shown are the largest ones for this tattoo. Source: Kirby W, Desai A, et al., &quot;The Kirby-Desai scale: a proposed scale to assess tattoo-removal treatments&quot; (J Clin Aesthet Dermatol, 2009), <a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2923953/" rel="noopener">full text</a>. Per-session prices are our own planning figures, not clinic quotes. Educational information, not medical advice: a licensed clinician must assess your tattoo.</p>
         {e.whyFactors.length > 0 && (
           <ul className="mt-3 space-y-2">{e.whyFactors.map((f) => (<li key={f.name} className="rounded-lg border border-line p-3 text-sm"><strong>{f.name}</strong> ({f.impact}): {f.reason}</li>))}</ul>
         )}
