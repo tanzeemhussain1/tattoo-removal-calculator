@@ -4,7 +4,7 @@
  *
  * Changes from v1.0:
  *  - Size is now four square-inch bands (XS, Small, Medium, Large).
- *  - Per-session price comes from the size band, scaled by a state multiplier.
+ *  - Per-session price comes from the size band, (same for every state in v1.3).
  *    (v1.0 priced by state only, so small tattoos were overpriced and large
  *    tattoos badly underpriced.)
  *  - Timeline uses 6-8 week spacing (1.5-2 months per session); v1.0 used 2-3.
@@ -29,18 +29,15 @@
 const SIZE_BASE_RATE = { XS: 170, Small: 250, Medium: 350, Large: 600, XL: 800 };
 
 // US_AVG = 1. Carried over from v1.0 rates (CA 375, NY 360, ... divided by 350).
-const STATE_MULTIPLIER = {
-  CA: 375 / 350,
-  NY: 360 / 350,
-  FL: 325 / 350,
-  TX: 315 / 350,
-  IL: 340 / 350,
-  US_AVG: 1,
-};
+// v1.3: state multipliers removed. They were our own assumptions (published state averages mix sizes and
+// session counts and cannot be converted to per-session adjustments). Every state now returns the same US
+// planning figure; the state keys are kept only so existing inputs still validate. The price band is widened
+// to +/-15% to cover regional variation.
+const STATE_MULTIPLIER = { CA: 1, NY: 1, FL: 1, TX: 1, IL: 1, US_AVG: 1 };
 
 const BASE_SESSIONS = 6;
 const SESSION_MARGIN = 2;
-const PRICE_MARGIN = 0.1;
+const PRICE_MARGIN = 0.15;
 const MIN_SESSIONS = 3;
 const MAX_SESSIONS = 15;
 

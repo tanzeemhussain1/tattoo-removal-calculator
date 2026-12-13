@@ -31,13 +31,14 @@ for (const [code, name] of Object.entries(STATE_NAME)) {
     title: `Tattoo Removal Cost in ${name}: Estimate by Size`,
     h1: `How much does tattoo removal cost in ${name}?`,
     description: `Estimated laser tattoo removal cost in ${name} by tattoo size, with sessions and timeline. Free calculator, no email needed.`,
-    intro: `This guide shows estimated laser tattoo removal prices in ${name}. Our model applies a ${name} price adjustment to a size-based rate per session, so the same tattoo can cost more or less here than the US average.`,
+    intro: `This guide shows estimated laser tattoo removal prices in ${name}. Our model shows one national US planning range for every state, because we could not verify state-by-state clinic prices. Real prices in ${name} vary by city and clinic.`,
     input, varyLabel: "Tattoo size",
     rows: sizes.map((s) => ({ label: sizeName[s], input: { ...input, size: s } })),
-    why: `The biggest driver of price in any state is tattoo size. The state adjustment shifts the price per session up or down, but size, ink colors and skin type usually change the total more. Clinic prices in ${name} vary by city, so treat the figures as a planning range and get a quote.`,
+    why: `The biggest driver of price in any state is tattoo size. Our figures are a national US planning range, not ${name} clinic prices. Clinic prices in ${name} vary by city, so get at least two quotes. For one published benchmark, Removery lists $328 per session for a tattoo under 4 sq in, with no location differences on its price page (see our Removery cost breakdown).`,
     faq: [
-      { q: `Is tattoo removal more expensive in ${name} than the US average?`, a: `In our model the ${name} price per session for a medium tattoo is $${calculateEstimate(input).perSessionCost} versus $${calculateEstimate(BASE).perSessionCost} at the US average. Real clinic prices vary by city.` },
+      { q: `Is tattoo removal more expensive in ${name} than the US average?`, a: `Our model uses the same US planning range for every state, $${calculateEstimate(input).perSessionCost} per session for a medium tattoo, because we have not verified state-by-state clinic prices. Real clinic prices vary by city and clinic, so get quotes.` },
       { q: "Is this a quote?", a: "No. It is an educational estimate. Only a clinic that examines your tattoo can give a quote." },
+      ...(code === "NY" ? [{ q: "Are there published New York prices?", a: "One published example: a Manhattan dermatology practice lists $800 per session for tattoos under 20 cm², plus $50 for each additional 10 cm². It is a single practice, not a New York average, and it is well above our national planning range." }] : []),
     ],
   });
 }
@@ -49,10 +50,10 @@ for (const s of sizes) {
     slug: `${slugSize[s]}-tattoo`, kind: "size",
     title: `${sizeName[s]} Tattoo Removal Cost: Price & Sessions`,
     h1: `How much does ${nm} tattoo removal cost?`,
-    description: `Estimated cost, sessions and timeline to remove a ${SIZE_LABEL[s]} tattoo, compared across states. Free calculator.`,
-    intro: `A ${SIZE_LABEL[s]} tattoo is priced from a size-based rate per session. Below is our estimate for a professional black-ink tattoo on the arm, with a comparison across states.`,
-    input, varyLabel: "State",
-    rows: [["US average", "US_AVG"], ...Object.entries(STATE_NAME).map(([c, n]) => [n, c])].map(([label, st]) => ({ label, input: { ...input, state: st } })),
+    description: `Estimated cost, sessions and timeline to remove a ${SIZE_LABEL[s]} tattoo, with the factors that change it. Free calculator.`,
+    intro: `A ${SIZE_LABEL[s]} tattoo is priced from a size-based rate per session. Below is our estimate for a professional black-ink tattoo on the arm, compared with other sizes.`,
+    input, varyLabel: "Tattoo size",
+    rows: sizes.map((sz) => ({ label: sizeName[sz], input: { ...input, size: sz } })),
     why: "Size sets the price per session and adds sessions for larger pieces. Ink colors, skin type, body location and layering then adjust the session count using the Kirby-Desai factors.",
     faq: [
       { q: `How many sessions does a ${nm} tattoo need?`, a: `Our estimate for a professional black tattoo is ${calculateEstimate(input).sessionsLow} to ${calculateEstimate(input).sessionsHigh} sessions, spaced about 6 to 8 weeks apart.` },
@@ -124,8 +125,8 @@ const CITIES: [string, string, string | null][] = [
 for (const [city, st, stName] of CITIES) {
   const input = { ...BASE, state: st };
   const adj = stName
-    ? `Our model applies a ${stName} price adjustment to a size-based rate per session.`
-    : `We do not yet have a local price adjustment for this area, so these figures use the US average and real prices may differ.`;
+    ? `Our figures are a national US planning range, not ${stName} or ${city} clinic prices.`
+    : `Our figures are a national US planning range, not ${city} clinic prices, and real prices may differ.`;
   GUIDES.push({ path: "",
     slug: `${city.toLowerCase().replace(" ", "-")}`, kind: "city",
     title: `Tattoo Removal in ${city}: Cost, Sessions & Timeline`,
@@ -138,6 +139,7 @@ for (const [city, st, stName] of CITIES) {
     faq: [
       { q: `How many sessions of tattoo removal do I need in ${city}?`, a: `Our estimate for a medium professional black tattoo is ${calculateEstimate(input).sessionsLow} to ${calculateEstimate(input).sessionsHigh} sessions, spaced about 6 to 8 weeks apart. Session counts do not depend on the city.` },
       { q: "Is this a quote?", a: "No. Only a clinic that examines your tattoo can give a quote." },
+      ...(city === "New York" ? [{ q: "Are there published New York City prices?", a: "One published example: a Manhattan dermatology practice lists $800 per session for tattoos under 20 cm², plus $50 for each additional 10 cm². It is a single practice, not a city average, and it is well above our national planning range." }] : []),
     ],
   });
 }

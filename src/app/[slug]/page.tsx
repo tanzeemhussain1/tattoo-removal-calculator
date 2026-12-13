@@ -83,7 +83,7 @@ export default function Guide({ params }: { params: { slug: string } }) {
           <li>Start from a baseline of 6 sessions (a small, amateur, black tattoo on an upper arm or thigh, older than 5 years, on light skin).</li>
           {e.whyFactors.map((f) => (<li key={f.name}><strong>{f.name} ({f.impact}).</strong> {f.reason}</li>))}
           <li>Show a range of plus or minus 2 sessions, because the Kirby-Desai study found individual results vary by roughly that much.</li>
-          <li>Price per session comes from the size band ({usd(e.perSessionCost)} here), then total cost is that price (plus or minus 10%) times the session range.</li>
+          <li>Price per session comes from the size band ({usd(e.perSessionCost)} here), then total cost is that price (plus or minus 15%) times the session range.</li>
         </ol>
         <p className="mt-3 text-sm text-gray-500"><Link className="underline" href="/kirby-desai-scale">See every Kirby-Desai score</Link>. Wondering about discomfort and healing? <Link className="underline" href="/does-tattoo-removal-hurt">Pain and aftercare basics</Link>. Want it in months? <Link className="underline" href="/how-long-does-tattoo-removal-take">How long removal takes</Link>. The factors shown are the largest ones for this tattoo. Source: Kirby W, Desai A, et al., &quot;The Kirby-Desai scale: a proposed scale to assess tattoo-removal treatments&quot; (J Clin Aesthet Dermatol, 2009), <a className="underline" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2923953/" rel="noopener">full text</a>. Per-session prices are our own planning figures, not clinic quotes. Educational information, not medical advice: a licensed clinician must assess your tattoo.</p>
         {e.whyFactors.length > 0 && (

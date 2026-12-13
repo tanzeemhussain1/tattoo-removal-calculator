@@ -142,6 +142,7 @@ export default function Calculator({ initial = {} }: { initial?: CalcInitial }) 
               <option value="">Select state</option>
               {STATES.map((s) => <option key={s.v} value={s.v}>{s.l}</option>)}
             </select>
+            <p className="mt-1 text-xs text-gray-500">Showing the national US planning range. Local clinic rates vary by city, so ask clinics for exact quotes.</p>
             <Err k="state" />
           </div>
 
