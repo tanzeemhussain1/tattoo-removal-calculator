@@ -4,10 +4,10 @@ import { SiteHeader, SiteFooter } from "@/components/Site";
 
 const FAQ = [
   { q: "How much does tattoo removal cost?", a: "Most sources put laser tattoo removal at roughly $200 to $500 per session (RealSelf, Removery), while the American Society of Plastic Surgeons reports a higher national average of about $700. Size is the biggest driver of the price per session." },
-  { q: "How many sessions will I need?", a: "Most tattoos need about 8 to 12 sessions, but it ranges widely. The Kirby-Desai study found a range of about 3 to 20 sessions depending on skin type, location, ink colors, ink amount, scarring and layering." },
-  { q: "How long between sessions?", a: "Sessions are usually spaced 6 to 8 weeks apart so your skin can heal and your body can clear the broken-up ink. A 10-session course often takes around 15 to 20 months." },
+  { q: "How many sessions will I need?", a: "A 2015 clinical review says an average of 7 to 10 treatments are often needed, but it varies widely. The Kirby-Desai scale scores skin type, location, ink colors, ink amount, scarring and layering, and the total roughly equals the number of sessions." },
+  { q: "How long between sessions?", a: "A 2015 clinical review (Ho and Goh) says laser treatments can be repeated approximately every 8 weeks, and the studies it covers used gaps of 6 to 12 weeks, so your skin can heal and your body can clear the broken-up ink. Our estimates use 6 to 8 weeks, so 10 sessions take roughly 15 to 20 months." },
   { q: "Why do some colors cost more to remove?", a: "Black absorbs all common laser wavelengths and fades fastest. Green, blue and yellow need other wavelengths and often take more sessions, which raises the total." },
-  { q: "How long does it take to fade a tattoo for a cover-up?", a: "Fading for a cover-up often takes about three to five sessions, while full removal often takes ten to twelve." },
+  { q: "How long does it take to fade a tattoo for a cover-up?", a: "There is no standard number. You stop once the tattoo is light enough for your artist to cover, so the sessions needed depend on the tattoo and the design you plan, and your artist and clinic should advise. The factors that affect how fast a tattoo fades are in the Kirby-Desai scale." },
   { q: "Is package pricing cheaper than paying per session?", a: "Per-session pricing suits fading for a cover-up. For complete removal, a package usually costs less overall, but check what counts as a session and what happens if you need extra ones." },
   { q: "Does this calculator cover saline or other methods?", a: "No. The estimate assumes laser removal. Saline and other methods are not covered." },
   { q: "Is this estimate a quote?", a: "No. It is an educational estimate based on published research and public pricing. Only a clinic that examines your tattoo can give you an actual quote." },
@@ -92,6 +92,7 @@ export default function Home() {
               </details>
             ))}
           </div>
+          <p className="mt-4 text-sm text-gray-600">Read more: <Link className="text-primary underline" href="/how-long-does-tattoo-removal-take">how long tattoo removal takes</Link>, <Link className="text-primary underline" href="/does-tattoo-removal-hurt">pain and healing</Link> and the <Link className="text-primary underline" href="/kirby-desai-scale">Kirby-Desai scale</Link>.</p>
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </section>

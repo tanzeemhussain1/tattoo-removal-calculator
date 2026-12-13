@@ -108,9 +108,9 @@ for (const [loc, note] of [["Face", "head and neck"], ["Finger", "fingers"], ["A
     intro: "Fading for a cover-up usually takes fewer sessions than full removal, so it can cost much less. Below is our full-removal estimate for a layered tattoo, shown next to a standard tattoo.",
     input, varyLabel: "Tattoo type",
     rows: [{ label: "Standard tattoo", input: BASE }, { label: "Cover-up (layered)", input }],
-    why: "A tattoo that has been covered up has layered ink, which adds sessions in the Kirby-Desai scale. If your goal is only to fade it enough for a new design, many people need about three to five sessions rather than a full course, but your artist and clinic should advise.",
+    why: "A tattoo that has been covered up has layered ink, which adds sessions in the Kirby-Desai scale. If your goal is only to fade it enough for a new design, you may need fewer sessions than a full course, but there is no standard number, so your artist and clinic should advise.",
     faq: [
-      { q: "How many sessions to fade for a cover-up?", a: "Fading often takes about three to five sessions, while full removal often takes ten to twelve." },
+      { q: "How many sessions to fade for a cover-up?", a: "There is no standard number. You stop once the tattoo is light enough for your artist to cover, so it depends on the tattoo and the new design. Ask your artist and clinic." },
       { q: "Should I pay per session or buy a package?", a: "Per-session pricing suits fading. For full removal a package is often cheaper overall, but check what counts as a session." },
     ],
   });
@@ -174,7 +174,7 @@ topicBase("how-many-sessions-to-remove-a-tattoo",
   "How Many Sessions Does Tattoo Removal Take?",
   "How many sessions does it take to remove a tattoo?",
   "How many laser sessions tattoo removal usually takes, and how skin type, ink color, size and layering change the number.",
-  "Most tattoos need roughly 8 to 12 sessions, but the range is wide. The Kirby-Desai study of laser removal found a range of about 3 to 20 sessions depending on skin type, location, ink colors, ink amount, scarring and layering.",
+  "A 2015 clinical review says an average of 7 to 10 treatments are often needed, but the range is wide. The Kirby-Desai scale scores skin type, location, ink colors, ink amount, scarring and layering.",
   "Our estimate starts from a baseline and adds sessions for larger tattoos, professional ink, colored ink, difficult locations and layering. Sessions are spaced about 6 to 8 weeks apart.",
   [
     { q: "How long between sessions?", a: "About 6 to 8 weeks, so skin can heal and the body can clear the broken-up ink." },
