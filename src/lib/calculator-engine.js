@@ -102,7 +102,7 @@ function calculateSessions(input) {
   if (sizePoints > 0) {
     add(sizePoints, {
       name: `${input.size} Size`,
-      reason: 'Larger tattoos contain more ink and need more treatment coverage.',
+      reason: 'Our model adds sessions for larger tattoos. The Kirby-Desai scale scores the amount of ink, with more ink scoring more points.',
       source: 'Kirby-Desai Scale 2009',
       learnMore: '/guides/tattoo-size-cost',
     });
@@ -112,10 +112,10 @@ function calculateSessions(input) {
   if (colorPoints > 0) {
     const hardest = input.colors.find((c) => COLOR_DIFFICULTY[c] === colorPoints);
     const reasons = {
-      Red: 'Red pigment needs specific laser wavelengths and may take extra treatments.',
-      Blue: 'Blue pigment absorbs some wavelengths poorly and often takes more sessions.',
-      Green: 'Green pigment usually needs additional wavelengths and more sessions than black ink.',
-      Yellow: 'Yellow pigment is among the hardest to treat and may need specialized settings.',
+      Red: 'The Kirby-Desai scale gives black-only ink the fewest points and adds points as red and other colors appear, and more points means more sessions.',
+      Blue: 'The Kirby-Desai scale gives black-only ink the fewest points and adds points for additional colors such as blue, and more points means more sessions.',
+      Green: 'The Kirby-Desai scale gives black-only ink the fewest points and adds points for additional colors such as green, and more points means more sessions.',
+      Yellow: 'The Kirby-Desai scale gives black-only ink the fewest points and adds points for additional colors such as yellow, and more points means more sessions.',
     };
     add(colorPoints, {
       name: `${hardest} Ink`,
@@ -128,12 +128,12 @@ function calculateSessions(input) {
   const locationPoints = LOCATION_DIFFICULTY[input.location];
   if (locationPoints !== 0) {
     const reasons = {
-      Face: 'Head and neck tattoos have the lowest location score on the Kirby-Desai scale because of good blood supply, so they usually need fewer sessions. Clinics still treat the face conservatively.',
-      Back: 'The upper trunk scores lower than the limbs on the Kirby-Desai scale because blood supply is better closer to the heart.',
-      Torso: 'The trunk scores lower than the limbs on the Kirby-Desai scale because blood supply is better closer to the heart.',
-      Ankle: 'Distal limbs (ankles, feet, hands, fingers) score highest on the Kirby-Desai scale because circulation is lower, so ink clears more slowly.',
-      Finger: 'Distal limbs (ankles, feet, hands, fingers) score highest on the Kirby-Desai scale because circulation is lower, so ink clears more slowly.',
-      Foot: 'Distal limbs (ankles, feet, hands, fingers) score highest on the Kirby-Desai scale because circulation is lower, so ink clears more slowly.',
+      Face: 'Head and neck tattoos have the lowest location score on the Kirby-Desai scale so the scale predicts fewer sessions than for a limb.',
+      Back: 'The upper trunk scores lower than the limbs on the Kirby-Desai scale because the scale scores locations by distance from the heart.',
+      Torso: 'The trunk scores lower than the limbs on the Kirby-Desai scale because the scale scores locations by distance from the heart.',
+      Ankle: 'Distal limbs (ankles, feet, hands, fingers) score highest on the Kirby-Desai scale, so it predicts more sessions.',
+      Finger: 'Distal limbs (ankles, feet, hands, fingers) score highest on the Kirby-Desai scale, so it predicts more sessions.',
+      Foot: 'Distal limbs (ankles, feet, hands, fingers) score highest on the Kirby-Desai scale, so it predicts more sessions.',
     };
     add(locationPoints, {
       name: `${input.location} Placement`,
@@ -148,8 +148,8 @@ function calculateSessions(input) {
     add(fresh ? 2 : 1, {
       name: fresh ? 'Fresh Tattoo' : 'Relatively New Tattoo',
       reason: fresh
-        ? 'Very new tattoos have not faded naturally and hold maximum ink density.'
-        : 'Newer tattoos have not faded naturally and tend to hold denser ink.',
+        ? 'Our model adds sessions for very new tattoos, which have had no time to fade on their own.'
+        : 'Our model adds a session for tattoos under about five years old, which have had less time to fade on their own.',
       source: 'Kirby-Desai Scale 2009',
       learnMore: '/guides/tattoo-age-removal',
     });
@@ -158,7 +158,7 @@ function calculateSessions(input) {
   if (input.skin === 'IV' || input.skin === 'V' || input.skin === 'VI') {
     add(input.skin === 'IV' ? 1 : 2, {
       name: `Skin Type ${input.skin}`,
-      reason: 'Darker skin types need conservative laser settings to protect against pigment changes, which can mean more sessions.',
+      reason: 'The Kirby-Desai scale scores skin type from I to VI, with darker types scoring more points and so more sessions.',
       source: 'Kirby-Desai Scale 2009',
       learnMore: '/guides/skin-type-and-laser',
     });
@@ -167,7 +167,7 @@ function calculateSessions(input) {
   if (input.professional) {
     add(2, {
       name: 'Professional Tattoo',
-      reason: 'Professional tattoos usually contain denser ink, which often takes more sessions.',
+      reason: 'The Kirby-Desai scale scores professional ink higher than amateur ink, which predicts more sessions.',
       source: 'Kirby-Desai Scale 2009',
       learnMore: '/guides/professional-vs-amateur',
     });
@@ -176,7 +176,7 @@ function calculateSessions(input) {
   if (input.coverup) {
     add(2, {
       name: 'Cover-up Tattoo',
-      reason: 'Cover-up tattoos contain multiple layers of ink, which makes removal more complex.',
+      reason: 'The Kirby-Desai scale adds points for layered ink, as in a cover-up, which predicts more sessions.',
       source: 'Kirby-Desai Scale 2009',
       learnMore: '/guides/coverup-tattoo-removal',
     });
