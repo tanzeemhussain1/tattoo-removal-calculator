@@ -37,7 +37,7 @@ export function SiteFooter() {
           </div>
           <div>
             <h3 className="mb-2 font-semibold text-white">Clinical and pricing guides</h3>
-            <ul className="space-y-1.5"><li><Link href="/kirby-desai-scale">Kirby-Desai scale</Link></li><li><Link href="/how-long-does-tattoo-removal-take">How long it takes</Link></li><li><Link href="/does-tattoo-removal-hurt">Pain &amp; aftercare</Link></li><li><Link href="/removery-cost">Removery cost</Link></li></ul>
+            <ul className="space-y-1.5"><li><Link href="/kirby-desai-scale">Kirby-Desai scale</Link></li><li><Link href="/how-long-does-tattoo-removal-take">How long it takes</Link></li><li><Link href="/does-tattoo-removal-hurt">Pain &amp; aftercare</Link></li><li><Link href="/picosecond-vs-q-switched-lasers">Picosecond vs Q-switched</Link></li><li><Link href="/removery-cost">Removery cost</Link></li></ul>
           </div>
           <div>
             <h3 className="mb-2 font-semibold text-white">Legal and methodology</h3>

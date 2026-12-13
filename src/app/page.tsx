@@ -76,7 +76,7 @@ export default function Home() {
               </details>
             ))}
           </div>
-          <p className="mt-4 text-sm text-gray-600">Read more: <Link className="text-primary underline" href="/how-long-does-tattoo-removal-take">how long tattoo removal takes</Link>, <Link className="text-primary underline" href="/does-tattoo-removal-hurt">pain and healing</Link>, the <Link className="text-primary underline" href="/kirby-desai-scale">Kirby-Desai scale</Link> and <Link className="text-primary underline" href="/removery-cost">Removery package vs. pay-per-session pricing</Link>.</p>
+          <p className="mt-4 text-sm text-gray-600">Read more: <Link className="text-primary underline" href="/how-long-does-tattoo-removal-take">how long tattoo removal takes</Link>, <Link className="text-primary underline" href="/does-tattoo-removal-hurt">pain and healing</Link>, the <Link className="text-primary underline" href="/kirby-desai-scale">Kirby-Desai scale</Link>, <Link className="text-primary underline" href="/picosecond-vs-q-switched-lasers">picosecond vs Q-switched lasers</Link> and <Link className="text-primary underline" href="/removery-cost">Removery package vs. pay-per-session pricing</Link>.</p>
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </section>
