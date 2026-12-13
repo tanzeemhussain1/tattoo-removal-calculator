@@ -27,7 +27,7 @@ export default function Page() {
       <article className="mx-auto max-w-3xl px-4 py-12">
         <nav className="text-sm text-gray-500"><Link href="/">Home</Link> / Pain and aftercare</nav>
         <h1 className="mt-3 text-3xl font-bold sm:text-4xl">Does tattoo removal hurt? Aftercare basics</h1>
-        <div className="mt-4 rounded-xl border border-line bg-section p-4">
+        <div className="mt-4 rounded-r-xl border-l-4 border-primary bg-blue-50 px-5 py-4 text-ink">
           <div className="text-sm font-semibold text-primary">Short answer</div>
           <p className="mt-1">Laser tattoo removal can be uncomfortable or painful. A dermatologist can numb the area first. Afterward, follow your provider&apos;s instructions, keep the skin clean and moisturized, and protect it from the sun for 3 months.</p>
         </div>

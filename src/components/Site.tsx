@@ -27,10 +27,10 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-section px-4 py-8 text-sm text-gray-600">
+    <footer className="bg-[#0F172A] px-4 pb-24 pt-8 text-sm text-[#CBD5E1] lg:pb-8 [&_a]:transition-colors [&_a:hover]:text-white [&_a:hover]:underline">
       <div className="mx-auto max-w-3xl">
         <p>This site is informational only and is not medical advice. Results vary, and complete removal is not guaranteed. Consult a licensed provider about your own skin and treatment. We are not a clinic and do not perform tattoo removal.</p>
-        <nav className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+        <nav className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#1E293B] pt-4">
           <Link href="/about">About &amp; methodology</Link>
           <Link href="/tattoo-removal-cost">Cost guides</Link>
           <Link href="/does-tattoo-removal-hurt">Pain &amp; aftercare</Link>

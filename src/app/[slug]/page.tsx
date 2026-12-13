@@ -36,7 +36,7 @@ export default function Guide({ params }: { params: { slug: string } }) {
       <article className="mx-auto max-w-3xl px-4 py-12">
         <nav className="text-sm text-gray-500"><Link href="/">Home</Link> / <Link href="/tattoo-removal-cost">Cost guides</Link></nav>
         <h1 className="mt-3 text-3xl font-bold sm:text-4xl">{g.h1}</h1>
-        <div className="mt-4 rounded-xl border border-line bg-section p-4">
+        <div className="mt-4 rounded-r-xl border-l-4 border-primary bg-blue-50 px-5 py-4 text-ink">
           <div className="text-sm font-semibold text-primary">Short answer</div>
           <p className="mt-1 text-gray-900">{`${g.h1.replace(/\?$/, "")}? In our model, about ${usd(e.perSessionCost)} per session, ${usd(e.totalCostLow)} to ${usd(e.totalCostHigh)} in total over ${e.sessionsLow} to ${e.sessionsHigh} sessions, taking ${e.timelineMonthsLow} to ${e.timelineMonthsHigh} months. These are planning estimates, not quotes.`}</p>
           <p className="mt-1 text-xs text-gray-500">Updated December 2026. Estimate based on the Kirby-Desai scale and our own planning rates; see About for method.</p>

@@ -36,7 +36,7 @@ export default function Page() {
       <article className="mx-auto max-w-3xl px-4 py-12">
         <nav className="text-sm text-gray-500"><Link href="/">Home</Link> / How long it takes</nav>
         <h1 className="mt-3 text-3xl font-bold sm:text-4xl">How long does tattoo removal take?</h1>
-        <div className="mt-4 rounded-xl border border-line bg-section p-4">
+        <div className="mt-4 rounded-r-xl border-l-4 border-primary bg-blue-50 px-5 py-4 text-ink">
           <div className="text-sm font-semibold text-primary">Short answer</div>
           <p className="mt-1">Multiply the number of sessions your tattoo needs by about 1.5 to 2 months. A tattoo that needs 8 to 12 sessions takes roughly 12 to 24 months. Your own timeline depends on your session count.</p>
         </div>

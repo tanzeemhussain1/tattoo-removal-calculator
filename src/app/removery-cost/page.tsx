@@ -43,7 +43,7 @@ export default function Page() {
       <article className="mx-auto max-w-3xl px-4 py-12">
         <nav className="text-sm text-gray-500"><Link href="/">Home</Link> / Removery cost</nav>
         <h1 className="mt-3 text-3xl font-bold sm:text-4xl">Removery cost: per-session prices and package math</h1>
-        <div className="mt-4 rounded-xl border border-line bg-section p-4">
+        <div className="mt-4 rounded-r-xl border-l-4 border-primary bg-blue-50 px-5 py-4 text-ink">
           <div className="text-sm font-semibold text-primary">Short answer</div>
           <p className="mt-1">Removery&apos;s published pay-as-you-go prices run from $221 per session for a tattoo under 1 sq in to $743 for 25 to 88 sq in. For a small tattoo over 12 sessions, its own example shows $3,768 pay-per-session against $2,199 for the Complete Removal Package.</p>
         </div>

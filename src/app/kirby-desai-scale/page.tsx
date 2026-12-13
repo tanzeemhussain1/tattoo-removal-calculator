@@ -31,7 +31,7 @@ export default function Page() {
       <article className="mx-auto max-w-3xl px-4 py-12">
         <nav className="text-sm text-gray-500"><Link href="/">Home</Link> / Kirby-Desai scale</nav>
         <h1 className="mt-3 text-3xl font-bold sm:text-4xl">The Kirby-Desai scale: how tattoo removal sessions are predicted</h1>
-        <div className="mt-4 rounded-xl border border-line bg-section p-4">
+        <div className="mt-4 rounded-r-xl border-l-4 border-primary bg-blue-50 px-5 py-4 text-ink">
           <div className="text-sm font-semibold text-primary">Short answer</div>
           <p className="mt-1">The Kirby-Desai scale gives points for six factors. Add them up and the total is roughly the number of laser sessions a tattoo will need.</p>
         </div>
