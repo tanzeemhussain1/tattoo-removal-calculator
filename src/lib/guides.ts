@@ -79,6 +79,7 @@ for (const c of ["Black", "Red", "Blue", "Green", "Yellow"]) {
   });
 }
 
+const locDelta: Record<string, string> = { Face: "usually need about 3 fewer sessions", Finger: "usually need about 1 more session", Ankle: "usually need about 1 more session", Foot: "usually need about 1 more session" };
 for (const [loc, note] of [["Face", "head and neck"], ["Finger", "fingers"], ["Ankle", "ankles"], ["Foot", "feet"]] as const) {
   const input = { ...BASE, location: loc };
   GUIDES.push({ path: "",
@@ -88,8 +89,8 @@ for (const [loc, note] of [["Face", "head and neck"], ["Finger", "fingers"], ["A
     description: `Estimated cost, sessions and timeline for tattoo removal on the ${loc.toLowerCase()}, with comparison to other body locations.`,
     intro: `Body location affects how many sessions removal takes. This page estimates a medium professional black tattoo on the ${loc.toLowerCase()}.`,
     input, varyLabel: "Body location",
-    rows: ["Arm", "Torso", loc].filter((v, i, a) => a.indexOf(v) === i).map((l) => ({ label: l, input: { ...input, location: l } })),
-    why: `In the Kirby-Desai scale, location matters because blood flow and skin differ across the body. Tattoos on ${note} score differently from tattoos on the trunk or upper limbs. Our model currently adds sessions only for finger, foot and ankle; trunk and limb differences are not yet modelled.`,
+    rows: ["Face", "Back", "Arm", "Foot", loc].filter((v, i, a) => a.indexOf(v) === i).map((l) => ({ label: l, input: { ...input, location: l } })),
+    why: `On the Kirby-Desai scale, location is scored by distance from the heart: head and neck 1, upper trunk 2, lower trunk 3, upper arm or thigh 4, and forearm, lower leg, hand, foot and fingers 5. Our model uses the upper arm or thigh as its baseline, so the ${note} ${locDelta[loc]}. Real clinics also weigh skin and ink, so treat this as a planning range.`,
     faq: [
       { q: `How many sessions for a ${loc.toLowerCase()} tattoo?`, a: `Our estimate is ${calculateEstimate(input).sessionsLow} to ${calculateEstimate(input).sessionsHigh} sessions for a medium professional black tattoo.` },
       { q: "Is this a quote?", a: "No. Only a clinic can quote after examining your tattoo." },

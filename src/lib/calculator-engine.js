@@ -15,8 +15,9 @@
  *
  * Verified against Kirby-Desai 2009 (PMC2923953): layering = 2 points (was +4 here);
  * head/neck has the lowest location score (Face was +1 here, now 0).
- * Not yet verified: KD location scores rank trunk 2-3, proximal limb 4, distal limb 5;
- * this engine still scores Arm/Leg/Torso/Back as 0. Revisit before launch.
+ * v1.2: location now follows the KD scores (verified against PMC2923953: head/neck 1,
+ * upper trunk 2, lower trunk 3, proximal extremity 4, distal extremity 5), expressed
+ * relative to the Arm/Leg baseline.
  *
  * Open assumptions (not yet verified against sources):
  *  - SIZE_BASE_RATE values are midpoints of published per-session ranges.
@@ -47,10 +48,16 @@ const SIZE_SESSIONS = { XS: 0, Small: 0, Medium: 2, Large: 4, XL: 5 };
 
 const COLOR_DIFFICULTY = { Black: 0, Red: 1, Blue: 2, Green: 3, Yellow: 4 };
 
+// Kirby-Desai location points (2009): head/neck 1, upper trunk 2, lower trunk 3,
+// proximal extremity 4, distal extremity 5. This engine's baseline is the
+// proximal extremity (Arm, Leg = upper arm / thigh), so each value below is the
+// Kirby-Desai difference from that baseline. Forearm and lower leg are distal (+1).
+// Face = head/neck (-3); Back = upper trunk (-2); Torso = mixed upper/lower trunk (-1);
+// Ankle, Foot, Finger = distal extremity (+1).
 const LOCATION_DIFFICULTY = {
-  Arm: 0, Leg: 0, Torso: 0, Back: 0,
-  Ankle: 1, Face: 0,
-  Finger: 2, Foot: 2,
+  Face: -3, Back: -2, Torso: -1,
+  Arm: 0, Leg: 0,
+  Ankle: 1, Foot: 1, Finger: 1,
 };
 
 export function calculateEstimate(input) {
@@ -87,7 +94,8 @@ function calculateSessions(input) {
   const factors = [];
   const add = (points, factor) => {
     sessions += points;
-    factors.push({ ...factor, points, impact: `+${points} session${points === 1 ? '' : 's'}` });
+    const n = Math.abs(points);
+    factors.push({ ...factor, points, impact: `${points < 0 ? '-' : '+'}${n} session${n === 1 ? '' : 's'}` });
   };
 
   const sizePoints = SIZE_SESSIONS[input.size];
@@ -118,12 +126,14 @@ function calculateSessions(input) {
   }
 
   const locationPoints = LOCATION_DIFFICULTY[input.location];
-  if (locationPoints > 0) {
+  if (locationPoints !== 0) {
     const reasons = {
-      Ankle: 'Ankle tattoos may fade more slowly because circulation is lower.',
-      Face: 'Facial tattoos need conservative settings to protect the skin.',
-      Finger: 'Finger tattoos generally fade more slowly because circulation is lower than on the torso.',
-      Foot: 'Foot tattoos generally fade more slowly because circulation is lower than on the torso.',
+      Face: 'Head and neck tattoos have the lowest location score on the Kirby-Desai scale because of good blood supply, so they usually need fewer sessions. Clinics still treat the face conservatively.',
+      Back: 'The upper trunk scores lower than the limbs on the Kirby-Desai scale because blood supply is better closer to the heart.',
+      Torso: 'The trunk scores lower than the limbs on the Kirby-Desai scale because blood supply is better closer to the heart.',
+      Ankle: 'Distal limbs (ankles, feet, hands, fingers) score highest on the Kirby-Desai scale because circulation is lower, so ink clears more slowly.',
+      Finger: 'Distal limbs (ankles, feet, hands, fingers) score highest on the Kirby-Desai scale because circulation is lower, so ink clears more slowly.',
+      Foot: 'Distal limbs (ankles, feet, hands, fingers) score highest on the Kirby-Desai scale because circulation is lower, so ink clears more slowly.',
     };
     add(locationPoints, {
       name: `${input.location} Placement`,
@@ -173,7 +183,7 @@ function calculateSessions(input) {
   }
 
   const capped = Math.min(Math.max(sessions, MIN_SESSIONS), MAX_SESSIONS);
-  const topFactors = factors.sort((a, b) => b.points - a.points).slice(0, 3);
+  const topFactors = factors.sort((a, b) => Math.abs(b.points) - Math.abs(a.points)).slice(0, 3);
   return { sessions: capped, factors: topFactors };
 }
 
