@@ -34,22 +34,25 @@ const STATES = [
 ];
 
 const usd = (n: number) => "$" + n.toLocaleString("en-US");
-const fieldCls = "w-full rounded-lg border border-line bg-white px-3 py-3 text-base focus:outline-none focus:ring-2 focus:ring-primary";
+const fieldCls = "h-11 w-full rounded-lg border border-line bg-section px-3 text-base focus:outline-none focus:ring-2 focus:ring-primary";
 const labelCls = "mb-1.5 block text-sm font-semibold";
-const pillCls = (on: boolean) => `cursor-pointer rounded-xl border-2 px-3 py-2.5 text-left text-sm transition-colors ${on ? "border-primary bg-blue-50" : "border-line bg-white hover:border-gray-300"}`;
+const pillCls = (on: boolean) => `flex min-h-[76px] cursor-pointer flex-col justify-center rounded-xl border-2 px-3.5 py-3 text-left text-sm transition-colors ${on ? "border-primary bg-blue-50" : "border-line bg-white hover:border-gray-300"}`;
 const segCls = (on: boolean) => `flex-1 cursor-pointer rounded-lg border-2 px-3 py-2.5 text-center text-sm font-medium transition-colors ${on ? "border-primary bg-blue-50 text-primary" : "border-line bg-white hover:border-gray-300"}`;
 
 export type CalcInitial = { size?: string; colors?: string[]; location?: string; state?: string; coverup?: string };
 
-export default function Calculator({ initial = {} }: { initial?: CalcInitial }) {
-  const [size, setSize] = useState(initial.size ?? "");
-  const [colors, setColors] = useState<string[]>(initial.colors ?? []);
-  const [location, setLocation] = useState(initial.location ?? "");
-  const [age, setAge] = useState("");
-  const [skin, setSkin] = useState("");
-  const [professional, setProfessional] = useState("");
-  const [coverup, setCoverup] = useState(initial.coverup ?? "");
-  const [state, setState] = useState(initial.state ?? "");
+const EXAMPLE = { size: "Medium", colors: ["Black"], location: "Arm", age: "5+yr", skin: "III", professional: "yes", coverup: "no", state: "US_AVG" };
+
+export default function Calculator({ initial = {}, exampleDefaults = false }: { initial?: CalcInitial; exampleDefaults?: boolean }) {
+  const ex = exampleDefaults ? EXAMPLE : null;
+  const [size, setSize] = useState(initial.size ?? ex?.size ?? "");
+  const [colors, setColors] = useState<string[]>(initial.colors ?? ex?.colors ?? []);
+  const [location, setLocation] = useState(initial.location ?? ex?.location ?? "");
+  const [age, setAge] = useState(ex?.age ?? "");
+  const [skin, setSkin] = useState(ex?.skin ?? "");
+  const [professional, setProfessional] = useState(ex?.professional ?? "");
+  const [coverup, setCoverup] = useState(initial.coverup ?? ex?.coverup ?? "");
+  const [state, setState] = useState(initial.state ?? ex?.state ?? "");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
   const complete = !!(size && colors.length && location && age && skin && professional && coverup && state);
@@ -60,6 +63,8 @@ export default function Calculator({ initial = {} }: { initial?: CalcInitial }) 
       professional: professional === "yes", coverup: coverup === "yes", state,
     });
   }, [complete, size, colors, location, age, skin, professional, coverup, state]);
+
+  const isExample = !!ex && size === ex.size && colors.length === 1 && colors[0] === "Black" && location === ex.location && age === ex.age && skin === ex.skin && professional === ex.professional && coverup === ex.coverup && state === ex.state;
 
   function toggleColor(c: string) {
     setColors((p) => (p.includes(c) ? p.filter((x) => x !== c) : [...p, c]));
@@ -87,16 +92,16 @@ export default function Calculator({ initial = {} }: { initial?: CalcInitial }) 
 
   return (
     <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-5 lg:items-start">
-      <form onSubmit={submit} noValidate className="rounded-2xl border border-line bg-white p-6 shadow-sm sm:p-8 lg:col-span-3">
+      <form onSubmit={submit} noValidate className="rounded-2xl border border-line bg-white p-6 shadow-[0_10px_25px_-5px_rgba(15,23,42,0.08)] sm:p-8 lg:col-span-3">
         <div className="grid gap-5 sm:grid-cols-2">
           <fieldset className="sm:col-span-2">
             <legend className={labelCls}>Tattoo size *</legend>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
               {SIZES.map((z) => (
                 <label key={z.v} className={pillCls(size === z.v)}>
                   <input type="radio" name="size" value={z.v} checked={size === z.v} onChange={() => setSize(z.v)} className="sr-only" />
-                  <span className="block font-semibold">{z.label}</span>
-                  <span className="block text-xs text-gray-500">{z.range}, {z.hint}</span>
+                  <span className="block font-semibold">{z.label} <span className="font-normal text-gray-500">· {z.range.replace("Under ", "<").replace("Over ", ">")}</span></span>
+                  <span className="mt-0.5 block text-xs text-gray-500 first-letter:uppercase">{z.hint}</span>
                 </label>
               ))}
             </div>
@@ -199,7 +204,8 @@ export default function Calculator({ initial = {} }: { initial?: CalcInitial }) 
             <p className="mt-1 text-sm text-gray-500">Answer all 8 questions and it updates instantly. {submitted ? "Some answers are still missing." : ""}</p>
           </div>
         ) : (
-          <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
+          <div className="rounded-2xl border border-line bg-white p-6 shadow-[0_10px_25px_-5px_rgba(15,23,42,0.08)]">
+            {isExample && <p className="mb-3 inline-block rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900">Default example: change any answer to customize</p>}
             <h2 className="text-sm font-semibold uppercase tracking-wide text-gray-500">Estimated total</h2>
             <p className="mt-1 text-3xl font-bold tabular-nums text-primary sm:text-4xl">{usd(result.totalCostLow)}-{usd(result.totalCostHigh)}</p>
             <div className="mt-4 grid grid-cols-3 gap-2">

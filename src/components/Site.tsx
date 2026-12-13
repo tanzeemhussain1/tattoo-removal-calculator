@@ -28,21 +28,23 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="bg-[#0F172A] px-4 pb-24 pt-8 text-sm text-[#CBD5E1] lg:pb-8 [&_a]:transition-colors [&_a:hover]:text-white [&_a:hover]:underline">
-      <div className="mx-auto max-w-3xl">
-        <p>This site is informational only and is not medical advice. Results vary, and complete removal is not guaranteed. Consult a licensed provider about your own skin and treatment. We are not a clinic and do not perform tattoo removal.</p>
-        <nav className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#1E293B] pt-4">
-          <Link href="/about">About &amp; methodology</Link>
-          <Link href="/tattoo-removal-cost">Cost guides</Link>
-          <Link href="/does-tattoo-removal-hurt">Pain &amp; aftercare</Link>
-          <Link href="/kirby-desai-scale">Kirby-Desai scale</Link>
-          <Link href="/how-long-does-tattoo-removal-take">How long it takes</Link>
-          <Link href="/removery-cost">Removery cost</Link>
-          <Link href="/find-a-clinic">Find a clinic</Link>
-          <Link href="/privacy-policy">Privacy Policy</Link>
-          <Link href="/terms">Terms of Use</Link>
-          <Link href="/disclaimer">Medical Disclaimer</Link>
+      <div className="mx-auto max-w-6xl">
+        <p className="max-w-3xl">This site is informational only and is not medical advice. Results vary, and complete removal is not guaranteed. Consult a licensed provider about your own skin and treatment. We are not a clinic and do not perform tattoo removal.</p>
+        <nav className="mt-6 grid gap-6 border-t border-[#1E293B] pt-6 sm:grid-cols-3">
+          <div>
+            <h3 className="mb-2 font-semibold text-white">Calculator and tools</h3>
+            <ul className="space-y-1.5"><li><Link href="/">Cost calculator</Link></li><li><Link href="/tattoo-removal-cost">Cost guides</Link></li><li><Link href="/find-a-clinic">Find a clinic</Link></li></ul>
+          </div>
+          <div>
+            <h3 className="mb-2 font-semibold text-white">Clinical and pricing guides</h3>
+            <ul className="space-y-1.5"><li><Link href="/kirby-desai-scale">Kirby-Desai scale</Link></li><li><Link href="/how-long-does-tattoo-removal-take">How long it takes</Link></li><li><Link href="/does-tattoo-removal-hurt">Pain &amp; aftercare</Link></li><li><Link href="/removery-cost">Removery cost</Link></li></ul>
+          </div>
+          <div>
+            <h3 className="mb-2 font-semibold text-white">Legal and methodology</h3>
+            <ul className="space-y-1.5"><li><Link href="/about">About &amp; methodology</Link></li><li><Link href="/privacy-policy">Privacy Policy</Link></li><li><Link href="/terms">Terms of Use</Link></li><li><Link href="/disclaimer">Medical Disclaimer</Link></li></ul>
+          </div>
         </nav>
-        <p className="mt-3">© 2026 tattooremovalcalculator.com</p>
+        <p className="mt-6">© 2026 tattooremovalcalculator.com</p>
       </div>
     </footer>
   );

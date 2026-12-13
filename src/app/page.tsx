@@ -40,39 +40,23 @@ export default function Home() {
     <main>
       <SiteHeader />
 
-      <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 lg:grid-cols-2 lg:items-center">
-        <div>
+      <section id="calculator" className="scroll-mt-4 bg-slate-100 px-4 pb-14 pt-10">
+        <div className="mx-auto max-w-6xl">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">Free tattoo removal cost calculator</p>
-          <h1 className="mt-3 text-4xl font-bold leading-tight sm:text-5xl">How much does laser tattoo removal cost?</h1>
-          <p className="mt-4 text-lg text-gray-600">Get a clear, personalized estimate in under 30 seconds. No email required. And see exactly why.</p>
-          <a href="#calculator" className="mt-6 inline-flex h-[52px] items-center rounded-lg bg-primary px-6 font-semibold text-white hover:bg-blue-700">Calculate Estimate →</a>
-          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-gray-700"><li>✓ Free, no signup</li><li>✓ Based on Kirby-Desai research</li><li>✓ Shows why, not just a number</li><li>✓ Updated December 2026</li></ul>
+          <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-4xl">How much does laser tattoo removal cost?</h1>
+          <p className="mt-2 max-w-2xl text-gray-600">Answer eight quick questions for a personalized estimate and see exactly why. No email required.</p>
+          <ul className="mt-3 mb-8 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-gray-700"><li>✓ Free, no signup</li><li>✓ Based on Kirby-Desai research</li><li>✓ Shows why, not just a number</li><li>✓ Updated December 2026</li></ul>
         </div>
-        <div className="rounded-2xl border border-line bg-section p-6">
-          <div className="flex items-center justify-between"><span className="text-sm font-semibold uppercase text-gray-500">Sample estimate</span><span className="rounded bg-yellow-100 px-2 py-0.5 text-xs font-medium">Sample</span></div>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            {[["Per session", "$350"], ["Estimated total", "$2,500-$4,600"], ["Sessions", "8-12"], ["Timeline", "15-20 months"]].map(([l, v]) => (
-              <div key={l} className="rounded-xl border border-line bg-white p-4"><div className="text-sm text-gray-500">{l}</div><div className="mt-1 text-xl font-bold">{v}</div></div>
-            ))}
-          </div>
-          <p className="mt-3 text-xs italic text-gray-500">Sample only: a medium professional tattoo with black ink.</p>
-        </div>
-      </section>
-
-      <section id="calculator" className="scroll-mt-4 bg-section px-4 py-14">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-bold">Estimate your tattoo removal cost</h2>
-          <p className="mt-2 mb-8 text-gray-600">Eight quick questions. Estimates assume laser removal; saline and other methods are not covered.</p>
-        </div>
-        <Calculator />
+        <Calculator exampleDefaults />
+        <p className="mx-auto mt-4 max-w-6xl text-xs text-gray-500">Estimates assume laser removal; saline and other methods are not covered.</p>
       </section>
 
       <section id="clinic-quote" className="px-4 py-14">
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto max-w-4xl">
           <h2 className="text-3xl font-bold">Got a Clinic Quote? Check It in 5 Steps</h2>
-          <ol className="mt-6 space-y-3">
+          <ol className="mt-6 grid gap-3 sm:grid-cols-2">
             {STEPS.map((s, i) => (
-              <li key={i} className="flex gap-4 rounded-xl border border-line p-4">
+              <li key={i} className="flex gap-4 rounded-xl border border-line bg-white p-4 shadow-sm">
                 <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-semibold text-white">{i + 1}</span>
                 <span>{s}</span>
               </li>
@@ -86,13 +70,13 @@ export default function Home() {
           <h2 className="text-3xl font-bold">Frequently asked questions</h2>
           <div className="mt-6 divide-y divide-line rounded-xl border border-line bg-white">
             {FAQ.map((f) => (
-              <details key={f.q} className="group p-4">
-                <summary className="cursor-pointer font-semibold">{f.q}</summary>
+              <details key={f.q} className="group p-4 hover:bg-section">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold [&::-webkit-details-marker]:hidden">{f.q}<span aria-hidden="true" className="text-xl font-normal text-primary group-open:hidden">+</span><span aria-hidden="true" className="hidden text-xl font-normal text-primary group-open:inline">−</span></summary>
                 <p className="mt-2 text-gray-600">{f.a}</p>
               </details>
             ))}
           </div>
-          <p className="mt-4 text-sm text-gray-600">Read more: <Link className="text-primary underline" href="/how-long-does-tattoo-removal-take">how long tattoo removal takes</Link>, <Link className="text-primary underline" href="/does-tattoo-removal-hurt">pain and healing</Link> the <Link className="text-primary underline" href="/kirby-desai-scale">Kirby-Desai scale</Link> and <Link className="text-primary underline" href="/removery-cost">Removery package vs. pay-per-session pricing</Link>.</p>
+          <p className="mt-4 text-sm text-gray-600">Read more: <Link className="text-primary underline" href="/how-long-does-tattoo-removal-take">how long tattoo removal takes</Link>, <Link className="text-primary underline" href="/does-tattoo-removal-hurt">pain and healing</Link>, the <Link className="text-primary underline" href="/kirby-desai-scale">Kirby-Desai scale</Link> and <Link className="text-primary underline" href="/removery-cost">Removery package vs. pay-per-session pricing</Link>.</p>
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </section>
