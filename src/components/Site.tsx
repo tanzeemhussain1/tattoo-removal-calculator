@@ -5,13 +5,7 @@ export function SiteHeader() {
     <header className="border-b border-line">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
         <Link href="/" className="flex items-center gap-2 font-bold">
-          <svg aria-hidden="true" viewBox="0 0 40 40" width="32" height="32" fill="none">
-            <rect width="40" height="40" rx="10" fill="#2563EB" />
-            <path d="M20 9A11 11 0 0 0 9 20A11 11 0 0 0 20 31" stroke="#FFFFFF" strokeWidth="2.75" strokeLinecap="round" />
-            <path d="M20 31A11 11 0 0 0 31 20A11 11 0 0 0 20 9" stroke="#BFDBFE" strokeWidth="2.75" strokeLinecap="round" strokeDasharray="2.5 4.5" />
-            <circle cx="20" cy="20" r="3.5" fill="#FFFFFF" />
-            <path d="M26.5 13.5L22 18" stroke="#F59E0B" strokeWidth="2.75" strokeLinecap="round" />
-          </svg>
+          <img src="/logo.png" alt="" width={32} height={32} className="rounded-lg" />
           <span>Tattoo Removal <span className="text-primary">Cost Calculator</span></span>
         </Link>
         <nav className="hidden gap-6 text-sm sm:flex">
