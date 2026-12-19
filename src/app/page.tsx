@@ -4,6 +4,8 @@ import { SiteHeader, SiteFooter } from "@/components/Site";
 
 const FAQ = [
   { q: "How much does tattoo removal cost?", a: "Most sources put laser tattoo removal at roughly $200 to $500 per session (RealSelf, Removery), while the American Society of Plastic Surgeons reports a higher national average of about $700. Size is the biggest driver of the price per session." },
+  { q: "Can tattoos be 100% removed?", a: "Not always. The American Academy of Dermatology notes that a single laser cannot remove all ink colors and that a laser cannot safely break down all the layers of a tattoo in one session, and it does not promise complete removal. A 2015 clinical update (Ho and Goh) cites an online questionnaire of 157 people who had tattoo removal, in which only 38% reported complete removal. How much clears depends on the ink, the laser and the person, so ask a clinic what result to expect for your tattoo." },
+  { q: "What is the average price to remove a tattoo?", a: "There is no single average, because sources measure different things. The American Society of Plastic Surgeons reports an average of $697 for laser skin treatments such as tattoo removal, and says that figure leaves out related expenses. RealSelf says a single laser session averages $200 to $500 in the U.S. Removery, a national chain, publishes pay-per-session prices from $221 (under 1 sq in) to $743 (25 to 88 sq in). Your total is the price per session times the number of sessions, so use the calculator for a range." },
   { q: "How many sessions will I need?", a: "A 2015 clinical review says an average of 7 to 10 treatments are often needed, but it varies widely. The Kirby-Desai scale scores skin type, location, ink colors, ink amount, scarring and layering, and the total roughly equals the number of sessions." },
   { q: "How long between sessions?", a: "A 2015 clinical review (Ho and Goh) says laser treatments can be repeated approximately every 8 weeks, and the studies it covers used gaps of 6 to 12 weeks, so your skin can heal and your body can clear the broken-up ink. Our estimates use 6 to 8 weeks, so 10 sessions take roughly 15 to 20 months." },
   { q: "Why do some colors cost more to remove?", a: "The Kirby-Desai scale gives black-only ink the fewest points, then adds points for red and other colors, and more points means more sessions and a higher total." },
@@ -26,6 +28,8 @@ const SOURCES = [
   { t: "American Society of Plastic Surgeons: Tattoo removal cost", u: "https://www.plasticsurgery.org/cosmetic-procedures/tattoo-removal/cost" },
   { t: "RealSelf: Laser tattoo removal cost", u: "https://www.realself.com/laser-tattoo-removal/cost" },
   { t: "Removery: Tattoo removal cost per session", u: "https://www.removery.com" },
+  { t: "American Academy of Dermatology: Tattoo removal, lasers outshine other methods", u: "https://www.aad.org/public/cosmetic/hair-removal/laser-tattoo-removal" },
+  { t: "Ho SG, Goh CL. Laser tattoo removal: a clinical update (2015)", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4411606" },
   { t: "ASDS: Tattoo removal", u: "https://www.asds.net" },
 ];
 

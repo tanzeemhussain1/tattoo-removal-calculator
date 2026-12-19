@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Calculator from "@/components/Calculator";
 import { SiteHeader, SiteFooter } from "@/components/Site";
 import { GUIDES, est, usd } from "@/lib/guides";
+import { STATE_RULES, READ_DATE } from "@/lib/state-rules";
 
 const REMERY_GUIDES = ["tattoo-removal-cost-per-session", "laser-tattoo-removal-cost"];
 const REMERY_ROWS: [string, string][] = [["Extra small (under 1 sq in)", "$221"], ["Small (under 4 sq in)", "$328"], ["Medium (under 9 sq in)", "$428"], ["Large (under 16 sq in)", "$550"], ["Extra large (17 to 25 sq in)", "$650"], ["Extra extra large (25 to 88 sq in)", "$743"]];
@@ -21,6 +22,7 @@ export default function Guide({ params }: { params: { slug: string } }) {
   const g = GUIDES.find((x) => x.path === params.slug);
   if (!g) notFound();
   const e = est(g.input);
+  const rule = g.kind === "state" ? STATE_RULES[g.input.state] : undefined;
   const related = GUIDES.filter((x) => x.kind === g.kind && x.slug !== g.slug).slice(0, 4);
   const jsonLd = {
     "@context": "https://schema.org", "@type": "FAQPage",
@@ -73,6 +75,16 @@ export default function Guide({ params }: { params: { slug: string } }) {
               </table>
             </div>
             <p className="mt-2 text-sm text-gray-500">This is one chain&apos;s price list, not a market average, and its size bands differ slightly from ours. Our estimates use planning midpoints across several published sources (see <Link className="underline" href="/about">how we estimate</Link>), so they will not match any single clinic. Get at least two quotes.</p>
+          </section>
+        )}
+
+        {rule && (
+          <section className="mt-10">
+            <h2 className="text-2xl font-bold">{`Who can legally operate the laser in ${rule.state}?`}</h2>
+            <p className="mt-2 text-gray-700">{rule.summary}</p>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-gray-600">{rule.points.map((p) => (<li key={p}>{p}</li>))}</ul>
+            <p className="mt-3 text-sm text-gray-500">Official sources (read {READ_DATE}): {rule.sources.map((s, i) => (<span key={s.u}>{i > 0 ? "; " : ""}<a className="underline" href={s.u} rel="noopener">{s.t}</a></span>))}.{rule.caveat ? ` ${rule.caveat}` : ""}</p>
+            <p className="mt-2 text-sm text-gray-500">General information, not legal advice. Rules change, so confirm with the state board. When you book, ask who will operate the laser and who supervises them.</p>
           </section>
         )}
 
