@@ -26,7 +26,7 @@ export const STATE_RULES: Record<string, StateRule> = {
     summary: "The New York State Board for Medicine lists laser tattoo removal among energy-device treatments that it says are the practice of medicine under Education Law section 6521.",
     points: [
       "A statement the Board considered on March 7, 2025 lists tattoo removal, with laser skin rejuvenation, lesion removal and spider vein removal, as treatments that are the practice of medicine.",
-      "The statement describes who may perform or order these treatments (licensed physicians, physician assistants and nurse practitioners, with registered nurses working under supervision). Read the statement itself for the exact terms.",
+      "The statement says these treatments \"must be conducted by or under the order of a licensed physician, physician assistant, or nurse practitioner.\" Its practitioner guidelines also describe registered professional nurses carrying out those orders under supervision. Read the statement itself for the exact terms.",
       "Laser hair removal is specifically left out of the Board's determination.",
     ],
     sources: [{ t: "NYSED Office of the Professions: Use of Energy Devices Including Lasers as the Practice of Medicine", u: "https://www.op.nysed.gov/sites/op/files/2025-02/Use%20of%20Energy%20Devices%20Including%20Lasers%20as%20the%20Practice%20of%20Medicine.pdf" }],
