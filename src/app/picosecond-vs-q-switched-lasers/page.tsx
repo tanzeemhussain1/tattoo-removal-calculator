@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter } from "@/components/Site";
 
 export const metadata: Metadata = {
   title: "Picosecond vs Q-Switched Laser for Tattoo Removal",
-  description: "What peer-reviewed reviews say about picosecond and Q-switched lasers for tattoo removal: pulse duration, wavelengths by ink color, evidence quality and skin type.",
+  description: "Picosecond vs Q-switched lasers: what peer-reviewed reviews say about green, blue and black ink, evidence quality and skin type.",
   alternates: { canonical: "/picosecond-vs-q-switched-lasers" },
 };
 

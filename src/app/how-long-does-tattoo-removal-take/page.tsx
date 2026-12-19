@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter } from "@/components/Site";
 
 export const metadata: Metadata = {
   title: "How Long Does Tattoo Removal Take? Timeline by Sessions",
-  description: "Tattoo removal takes sessions spaced about 6 to 8 weeks apart. See how session count turns into months, with examples and the sources behind the numbers.",
+  description: "Tattoo removal takes about 8 weeks between sessions. 8 to 12 sessions is roughly 12 to 24 months. See the math and sources.",
   alternates: { canonical: "/how-long-does-tattoo-removal-take" },
 };
 

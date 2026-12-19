@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter } from "@/components/Site";
 
 export const metadata: Metadata = {
   title: "Does Tattoo Removal Hurt? Aftercare Basics",
-  description: "Laser tattoo removal can be uncomfortable. What the American Academy of Dermatology says about numbing, aftercare, sun protection and who should do it.",
+  description: "Does laser tattoo removal hurt? What dermatology sources say about numbing, blisters, aftercare and sun protection.",
   alternates: { canonical: "/does-tattoo-removal-hurt" },
 };
 

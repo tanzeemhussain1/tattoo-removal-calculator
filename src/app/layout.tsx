@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://tattooremovalcalculator.com"),
   title: "Tattoo Removal Cost Calculator: Laser Price & Sessions",
   description:
-    "Free tattoo removal cost calculator. Estimate laser removal cost per session, total, sessions and timeline, and see why. No email needed.",
+    "Free tattoo removal cost estimate: a medium black arm tattoo is about $2,380 to $4,830 over 8 to 12 sessions. No email needed. See why.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Tattoo Removal Cost Calculator",

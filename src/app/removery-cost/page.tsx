@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter } from "@/components/Site";
 
 export const metadata: Metadata = {
   title: "Removery Cost: Per-Session Prices and Package Math",
-  description: "Removery's published per-session prices by tattoo size, and how its pay-per-session total compares with the Complete Removal Package for a small tattoo.",
+  description: "Removery's published per-session prices run $221 to $743 by tattoo size. See the pay-per-session vs package math for a small tattoo.",
   alternates: { canonical: "/removery-cost" },
 };
 

@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter } from "@/components/Site";
 
 export const metadata: Metadata = {
   title: "Kirby-Desai Scale Explained: Tattoo Removal Sessions",
-  description: "The Kirby-Desai scale scores skin type, location, ink color, ink amount, scarring and layering to predict laser tattoo removal sessions. See every score.",
+  description: "The Kirby-Desai scale scores 6 factors to predict how many laser sessions a tattoo needs. See every score table and a worked example.",
   alternates: { canonical: "/kirby-desai-scale" },
 };
 
