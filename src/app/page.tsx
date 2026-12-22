@@ -157,6 +157,40 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="worked-example" className="bg-section px-4 py-14">
+        <div className="mx-auto max-w-5xl">
+          <p className="text-sm font-semibold uppercase tracking-wide text-primary">Worked example</p>
+          <h2 className="mt-1 text-3xl font-bold tracking-tight">How one estimate is built</h2>
+          <p className="mt-3 max-w-3xl text-gray-600">A medium (4 to 9 sq in), black-ink, professionally done tattoo on the arm, five or more years old, on skin type III. This is how our model gets from those answers to a range. The session adjustments are our own model, informed by the Kirby-Desai scale, not scores copied from the paper.</p>
+          <div className="mt-6 grid gap-4 lg:grid-cols-3">
+            <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
+              <p className="text-xs font-bold uppercase tracking-wide text-primary">Step 1 · Sessions</p>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li className="flex justify-between"><span>Baseline</span><b>6</b></li>
+                <li className="flex justify-between"><span>Medium size</span><b>+2</b></li>
+                <li className="flex justify-between"><span>Professional ink</span><b>+2</b></li>
+                <li className="flex justify-between border-t border-line pt-2"><span>Expected sessions</span><b>10</b></li>
+              </ul>
+              <p className="mt-3 text-xs text-gray-500">We show 2 either side, so 8 to 12.</p>
+            </div>
+            <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
+              <p className="text-xs font-bold uppercase tracking-wide text-primary">Step 2 · Price</p>
+              <ul className="mt-3 space-y-2 text-sm">
+                <li className="flex justify-between"><span>Medium size per session</span><b>$350</b></li>
+                <li className="flex justify-between"><span>Low (15% under)</span><b>$297.50</b></li>
+                <li className="flex justify-between"><span>High (15% over)</span><b>$402.50</b></li>
+              </ul>
+              <p className="mt-3 text-xs text-gray-500">The margin covers regional and clinic differences.</p>
+            </div>
+            <div className="rounded-2xl border border-primary/30 bg-blue-50 p-6 shadow-sm">
+              <p className="text-xs font-bold uppercase tracking-wide text-primary">Step 3 · Total</p>
+              <p className="mt-3 text-3xl font-extrabold text-primary">$2,380 to $4,830</p>
+              <p className="mt-2 text-sm text-gray-600">Low price times fewest sessions, to high price times most sessions. Timeline: 15 to 20 months at 6 to 8 weeks between sessions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="factors" className="px-4 py-14">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-3xl font-bold tracking-tight">What decides how many sessions you need</h2>
@@ -202,9 +236,9 @@ export default function Home() {
       <section id="faq" className="px-4 py-14">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-3xl font-bold tracking-tight">Frequently asked questions</h2>
-          <div className="mt-6 divide-y divide-line rounded-xl border border-line bg-white">
+          <div className="mt-6 space-y-3">
             {FAQ.map((f) => (
-              <details key={f.q} className="group p-4 hover:bg-section">
+              <details key={f.q} className="group rounded-2xl border border-line bg-white p-5 shadow-sm transition open:border-primary/40 open:shadow-md hover:border-primary/40">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold [&::-webkit-details-marker]:hidden">{f.q}<span aria-hidden="true" className="text-xl font-normal text-primary group-open:hidden">+</span><span aria-hidden="true" className="hidden text-xl font-normal text-primary group-open:inline">−</span></summary>
                 <p className="mt-2 text-gray-600">{f.a}</p>
               </details>
