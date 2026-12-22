@@ -31,6 +31,21 @@ export const STATE_RULES: Record<string, StateRule> = {
     ],
     sources: [{ t: "NYSED Office of the Professions: Use of Energy Devices Including Lasers as the Practice of Medicine", u: "https://www.op.nysed.gov/sites/op/files/2025-02/Use%20of%20Energy%20Devices%20Including%20Lasers%20as%20the%20Practice%20of%20Medicine.pdf" }],
   },
+  GA: {
+    state: "Georgia",
+    summary: "The Georgia Composite Medical Board's cosmetic laser FAQ says its list of covered lasers includes tattoo removal lasers, and that patients need a pre-treatment exam and on-site supervision for laser services other than hair removal.",
+    points: [
+      "The Board's cosmetic laser practitioner FAQ says the lasers covered \"would include tattoo removal lasers.\"",
+      "It says patients receiving cosmetic laser treatment, other than laser hair removal or intense pulsed light, must be examined beforehand by a licensed physician, or a physician assistant or advanced practice nurse with delegated authority. It says a registered nurse does not qualify to do this exam.",
+      "It says an assistant laser practitioner needs direct on-site supervision for any light-based cosmetic laser procedure other than hair removal or IPL.",
+      "Rule 360-35-.05 describes assistant laser practitioners working under on-site supervision of a Board-licensed physician or a licensed senior laser practitioner, with a pre-treatment exam by a consulting physician or a licensed PA or APRN.",
+    ],
+    sources: [
+      { t: "Georgia Composite Medical Board: Cosmetic Laser Practitioner FAQ", u: "https://medicalboard.georgia.gov/document/document/clpfaqtv-10312014pdf/download" },
+      { t: "Georgia Rule 360-35-.05: Practice", u: "https://www.law.cornell.edu/regulations/georgia/Ga-Comp-R-Regs-R-360-35-.05" },
+    ],
+    caveat: "The FAQ carries no publication date and the Board has amended its laser rules since (a notice cites 2024 legislation), so confirm current requirements with the Board.",
+  },
   IL: {
     state: "Illinois",
     summary: "The Illinois Department of Financial and Professional Regulation says procedures with a laser classified by the FDA as a medical device must be performed by a licensed physician or an APRN with full practice authority, who may delegate to an assistant.",

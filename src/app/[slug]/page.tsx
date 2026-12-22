@@ -22,7 +22,8 @@ export default function Guide({ params }: { params: { slug: string } }) {
   const g = GUIDES.find((x) => x.path === params.slug);
   if (!g) notFound();
   const e = est(g.input);
-  const rule = g.kind === "state" ? STATE_RULES[g.input.state] : undefined;
+  const CITY_RULE: Record<string, string> = { atlanta: "GA", "new-york": "NY", houston: "TX", "los-angeles": "CA", chicago: "IL" };
+  const rule = g.kind === "state" ? STATE_RULES[g.input.state] : g.kind === "city" && CITY_RULE[g.slug] ? STATE_RULES[CITY_RULE[g.slug]] : undefined;
   const related = GUIDES.filter((x) => x.kind === g.kind && x.slug !== g.slug).slice(0, 4);
   const jsonLd = {
     "@context": "https://schema.org", "@type": "FAQPage",
