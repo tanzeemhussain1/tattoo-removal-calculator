@@ -12,6 +12,8 @@ const FAQ = [
   { q: "How long does it take to fade a tattoo for a cover-up?", a: "There is no standard number. You stop once the tattoo is light enough for your artist to cover, so the sessions needed depend on the tattoo and the design you plan, and your artist and clinic should advise. The factors that affect how fast a tattoo fades are in the Kirby-Desai scale." },
   { q: "Is package pricing cheaper than paying per session?", a: "Per-session pricing suits fading for a cover-up. For complete removal, a package usually costs less overall, but check what counts as a session and what happens if you need extra ones." },
   { q: "Does this calculator cover saline or other methods?", a: "No. The estimate assumes laser removal. Saline and other methods are not covered." },
+  { q: "Does insurance cover tattoo removal?", a: "Usually not. GoodRx reports that insurance will not cover tattoo removal, although some community programs offer free removal to people who qualify. Ask the clinic about payment plans before you start." },
+  { q: "Is a picosecond laser worth the extra cost?", a: "The evidence is mixed. A 2016 systematic review found only sparse evidence that picosecond lasers clear tattoos better than Q-switched lasers, so ask a clinic how many sessions it expects with each laser before you pay more per session." },
   { q: "Is this estimate a quote?", a: "No. It is an educational estimate based on published research and public pricing. Only a clinic that examines your tattoo can give you an actual quote." },
 ];
 
@@ -23,6 +25,59 @@ const STEPS = [
   "Compare their total with your estimate range.",
 ];
 
+const GLANCE = [
+  { size: "Extra small", area: "under 1 sq in", per: "$170", sessions: "6 to 10", total: "$867 to $1,955", time: "12 to 16 months" },
+  { size: "Small", area: "1 to 4 sq in", per: "$250", sessions: "6 to 10", total: "$1,275 to $2,875", time: "12 to 16 months" },
+  { size: "Medium", area: "4 to 9 sq in", per: "$350", sessions: "8 to 12", total: "$2,380 to $4,830", time: "15 to 20 months" },
+  { size: "Large", area: "9 to 25 sq in", per: "$600", sessions: "10 to 14", total: "$5,100 to $9,660", time: "18 to 24 months" },
+  { size: "Extra large", area: "over 25 sq in", per: "$800", sessions: "11 to 15", total: "$7,480 to $13,800", time: "20 to 26 months" },
+];
+
+const NATIONAL = [
+  { src: "RealSelf", fig: "$200 to $500 per session", note: "Typical single session in the US", u: "https://www.realself.com/nonsurgical/tattoo-removal/cost" },
+  { src: "American Society of Plastic Surgeons", fig: "About $697 per session", note: "Average for laser skin treatments, which includes tattoo removal", u: "https://www.plasticsurgery.org/cosmetic-procedures/tattoo-removal/cost" },
+  { src: "Removery", fig: "$221 to $743 per session", note: "Pay-per-session price by size, from under 1 sq in up to 88 sq in", u: "https://www.removery.com" },
+  { src: "LaserAway", fig: "$100 to $960 per treatment", note: "Its own range by size, with the low end tied to packages", u: "https://www.laseraway.com/faqs/tattoo-removal/how-much-does-laser-tattoo-removal-cost" },
+  { src: "CareCredit (as cited by LaserAway)", fig: "About $353 per session", note: "Reported range of $272 to $659", u: "https://www.laseraway.com/faqs/tattoo-removal/how-much-does-laser-tattoo-removal-cost" },
+];
+
+const PRICING_MODELS = [
+  { t: "By size tier", d: "A flat price for a size band, often explained with everyday objects such as a credit card or a postage stamp." },
+  { t: "By square inch", d: "The clinic measures your tattoo and multiplies the area by a rate. Complex or dense designs can sit at the higher end." },
+  { t: "Flat fee per session", d: "One price per visit whatever the size, which is simple but can hide a limit on how much it covers." },
+];
+
+const FACTORS = [
+  { t: "Skin type", d: "Darker skin tones usually need a more careful approach, and the Kirby-Desai scale scores skin type." },
+  { t: "Location", d: "The scale scores body areas by distance from the heart. Head and neck score lowest, hands and feet highest." },
+  { t: "Ink colors", d: "Black-only ink scores lowest. Red and other colors add points, and green, blue and yellow are the hardest." },
+  { t: "Amount of ink", d: "More ink and denser ink score more points and mean more sessions." },
+  { t: "Scarring", d: "Existing scar tissue adds points and can make clearing slower." },
+  { t: "Layering", d: "A cover-up over an older tattoo adds points because there is more ink to break up." },
+];
+
+const SAVE = [
+  { t: "Compare the total, not the session price", d: "A low price per session can still cost more if you need many extra visits. Ask what the clinic expects for your ink colors." },
+  { t: "Ask whether a package fits your goal", d: "For complete removal a package usually costs less overall. For fading before a cover-up, paying per session can suit you better." },
+  { t: "Check the fine print on a session", d: "Ask what counts as one session, whether a consultation is charged, and what aftercare costs." },
+  { t: "Know that insurance rarely helps", d: "GoodRx reports insurance will not cover tattoo removal, though some community programs offer free removal if you qualify." },
+];
+
+const GUIDES = [
+  { h: "/tattoo-removal-cost", t: "Tattoo removal cost guide" },
+  { h: "/kirby-desai-scale", t: "Kirby-Desai scale explained" },
+  { h: "/how-long-does-tattoo-removal-take", t: "How long removal takes" },
+  { h: "/does-tattoo-removal-hurt", t: "Does it hurt?" },
+  { h: "/picosecond-vs-q-switched-lasers", t: "Picosecond vs Q-switched" },
+  { h: "/removery-cost", t: "Removery cost" },
+  { h: "/tattoo-removal-california", t: "California guide" },
+  { h: "/tattoo-removal-texas", t: "Texas guide" },
+  { h: "/tattoo-removal-new-york", t: "New York guide" },
+  { h: "/tattoo-removal-florida", t: "Florida guide" },
+  { h: "/tattoo-removal-illinois", t: "Illinois guide" },
+  { h: "/find-a-clinic", t: "Find a clinic" },
+];
+
 const SOURCES = [
   { t: "Kirby W, Desai A. A Clinical Scale for Predicting Tattoo Removal Sessions (2009)", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2923953/" },
   { t: "American Society of Plastic Surgeons: Tattoo removal cost", u: "https://www.plasticsurgery.org/cosmetic-procedures/tattoo-removal/cost" },
@@ -31,6 +86,8 @@ const SOURCES = [
   { t: "American Academy of Dermatology: Tattoo removal, lasers outshine other methods", u: "https://www.aad.org/public/cosmetic/hair-removal/laser-tattoo-removal" },
   { t: "Ho SG, Goh CL. Laser tattoo removal: a clinical update (2015)", u: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4411606" },
   { t: "ASDS: Tattoo removal", u: "https://www.asds.net" },
+  { t: "LaserAway: How much does laser tattoo removal cost", u: "https://www.laseraway.com/faqs/tattoo-removal/how-much-does-laser-tattoo-removal-cost" },
+  { t: "GoodRx: Tattoo removal cost", u: "https://www.goodrx.com/health-topic/dermatology/tattoo-removal-cost" },
 ];
 
 export default function Home() {
@@ -44,15 +101,75 @@ export default function Home() {
     <main>
       <SiteHeader />
 
-      <section id="calculator" className="scroll-mt-4 bg-slate-100 px-4 pb-14 pt-10">
+      <section id="calculator" className="scroll-mt-4 bg-gradient-to-b from-blue-50 via-slate-50 to-slate-100 px-4 pb-14 pt-12">
         <div className="mx-auto max-w-6xl">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">Free tattoo removal cost calculator</p>
-          <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-4xl">How much does laser tattoo removal cost?</h1>
+          <h1 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">How much does laser tattoo removal cost?</h1>
           <p className="mt-2 max-w-2xl text-gray-600">Answer eight quick questions for a personalized estimate and see exactly why. No email required.</p>
           <ul className="mt-3 mb-8 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-gray-700"><li>✓ Free, no signup</li><li>✓ Based on Kirby-Desai research</li><li>✓ Shows why, not just a number</li><li>✓ Updated December 2026</li></ul>
         </div>
         <Calculator exampleDefaults />
         <p className="mx-auto mt-4 max-w-6xl text-xs text-gray-500">Estimates assume laser removal; saline and other methods are not covered.</p>
+      </section>
+
+      <section id="at-a-glance" className="px-4 py-14">
+        <div className="mx-auto max-w-5xl">
+          <p className="text-sm font-semibold uppercase tracking-wide text-primary">Cost at a glance</p>
+          <h2 className="mt-1 text-3xl font-bold tracking-tight">Laser tattoo removal cost by size</h2>
+          <p className="mt-3 max-w-3xl text-gray-600">These are our planning figures for a black-ink tattoo on the arm, on skin type III, treated by a professional. Colors, location, scarring and layering move the numbers, so use the calculator above for your own range.</p>
+          <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-white shadow-sm">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="bg-section text-xs uppercase tracking-wide text-gray-500">
+                <tr><th className="p-4">Size</th><th className="p-4">Per session</th><th className="p-4">Sessions</th><th className="p-4">Total range</th><th className="p-4">Timeline</th></tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {GLANCE.map((g) => (
+                  <tr key={g.size}><td className="p-4 font-semibold">{g.size}<span className="block text-xs font-normal text-gray-500">{g.area}</span></td><td className="p-4">{g.per}</td><td className="p-4">{g.sessions}</td><td className="p-4 font-semibold text-primary">{g.total}</td><td className="p-4">{g.time}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs text-gray-500">Planning estimates, not quotes. Per-session figures are our midpoints of published ranges and include a 15% price margin in the total. Sessions are spaced 6 to 8 weeks apart.</p>
+        </div>
+      </section>
+
+      <section id="national-prices" className="bg-section px-4 py-14">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-3xl font-bold tracking-tight">What published sources report per session</h2>
+          <p className="mt-3 max-w-3xl text-gray-600">Numbers online disagree because each source measures something different: one treatment type, one company, or a different year. GoodRx, for example, cites an older American Society of Plastic Surgeons figure of $423 from 2020, while the society now reports about $697.</p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {NATIONAL.map((n) => (
+              <a key={n.src} href={n.u} target="_blank" rel="noopener noreferrer" className="rounded-2xl border border-line bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{n.src}</p>
+                <p className="mt-2 text-xl font-bold text-primary">{n.fig}</p>
+                <p className="mt-1 text-sm text-gray-600">{n.note}</p>
+              </a>
+            ))}
+          </div>
+          <h3 className="mt-10 text-xl font-semibold">How clinics price a session</h3>
+          <p className="mt-2 text-gray-600">RealSelf notes that providers use different pricing policies, so two quotes are only comparable once you know which model each one uses.</p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            {PRICING_MODELS.map((m) => (
+              <div key={m.t} className="rounded-2xl border border-line bg-white p-5"><p className="font-semibold">{m.t}</p><p className="mt-1 text-sm text-gray-600">{m.d}</p></div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="factors" className="px-4 py-14">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-3xl font-bold tracking-tight">What decides how many sessions you need</h2>
+          <p className="mt-3 max-w-3xl text-gray-600">More sessions is the biggest driver of total cost. The Kirby-Desai scale scores six factors, and the total roughly equals the number of treatments. <Link className="text-primary underline" href="/kirby-desai-scale">Read the full scale explained</Link>.</p>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {FACTORS.map((f, i) => (
+              <div key={f.t} className="rounded-2xl border border-line bg-white p-5 shadow-sm">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-50 text-sm font-bold text-primary">{i + 1}</span>
+                <p className="mt-3 font-semibold">{f.t}</p>
+                <p className="mt-1 text-sm text-gray-600">{f.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       <section id="clinic-quote" className="px-4 py-14">
@@ -66,6 +183,17 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section id="save-money" className="px-4 py-14">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-3xl font-bold tracking-tight">How to avoid overpaying</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {SAVE.map((x) => (
+              <div key={x.t} className="rounded-2xl border border-line bg-white p-5 shadow-sm"><p className="font-semibold">{x.t}</p><p className="mt-1 text-sm text-gray-600">{x.d}</p></div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -96,7 +224,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="px-4 pb-14"><div className="mx-auto max-w-3xl"><h2 className="text-2xl font-bold">Cost guides</h2><p className="mt-2 text-gray-600">Popular: <Link className="text-primary underline" href="/laser-tattoo-removal-cost">laser tattoo removal cost</Link>, <Link className="text-primary underline" href="/tattoo-removal-cost-per-session">cost per session</Link>, <Link className="text-primary underline" href="/tattoo-removal-sessions">how many sessions</Link>, <Link className="text-primary underline" href="/how-long-does-tattoo-removal-take">how long it takes</Link>, <Link className="text-primary underline" href="/removery-cost">Removery cost</Link>. Browse estimates by <Link className="text-primary underline" href="/tattoo-removal-texas">state</Link>, <Link className="text-primary underline" href="/large-tattoo-removal-cost">size</Link>, <Link className="text-primary underline" href="/blue-ink-removal">ink color</Link> and more in our <Link className="text-primary underline" href="/tattoo-removal-cost">full guide list</Link>, or see <Link className="text-primary underline" href="/find-a-clinic">what to ask a clinic</Link>.</p></div></section>
+      <section className="px-4 pb-14">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="text-2xl font-bold">Guides and state rules</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {GUIDES.map((g) => (<Link key={g.h} href={g.h} className="rounded-xl border border-line bg-white px-4 py-3 text-sm font-medium transition hover:border-primary hover:text-primary">{g.t} <span aria-hidden="true">&rarr;</span></Link>))}
+          </div>
+        </div>
+      </section>
       <SiteFooter />
     </main>
   );
