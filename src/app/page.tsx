@@ -13,6 +13,9 @@ const FAQ = [
   { q: "Is package pricing cheaper than paying per session?", a: "Per-session pricing suits fading for a cover-up. For complete removal, a package usually costs less overall, but check what counts as a session and what happens if you need extra ones." },
   { q: "Does this calculator cover saline or other methods?", a: "No. The estimate assumes laser removal. Saline and other methods are not covered." },
   { q: "Does insurance cover tattoo removal?", a: "Usually not. GoodRx reports that insurance will not cover tattoo removal, although some community programs offer free removal to people who qualify. Ask the clinic about payment plans before you start." },
+  { q: "Does skin tone change the price?", a: "It can change the number of sessions, which changes the total. The Kirby-Desai scale scores skin type from I to VI, with darker types scoring more points and so more sessions, and GoodRx notes that darker skin tones typically need more treatments. Choose a clinic that is experienced with your skin type." },
+  { q: "Should I use a payment plan or medical credit card?", a: "Compare the interest rate before you sign. GoodRx advises comparing medical credit card interest rates with ordinary credit card rates and asking the clinic about plans before you start. A plan only helps if the total you pay, including interest, still fits your budget." },
+  { q: "Is there free or low-cost tattoo removal?", a: "Sometimes. GoodRx notes that some community programs offer free or low-cost removal to people who qualify. Availability and rules depend on where you live, so search for programs near you and ask clinics whether they run any." },
   { q: "Is a picosecond laser worth the extra cost?", a: "The evidence is mixed. A 2016 systematic review found only sparse evidence that picosecond lasers clear tattoos better than Q-switched lasers, so ask a clinic how many sessions it expects with each laser before you pay more per session." },
   { q: "Is this estimate a quote?", a: "No. It is an educational estimate based on published research and public pricing. Only a clinic that examines your tattoo can give you an actual quote." },
 ];
@@ -26,11 +29,11 @@ const STEPS = [
 ];
 
 const GLANCE = [
-  { size: "Extra small", area: "under 1 sq in", per: "$170", sessions: "6 to 10", total: "$867 to $1,955", time: "12 to 16 months" },
-  { size: "Small", area: "1 to 4 sq in", per: "$250", sessions: "6 to 10", total: "$1,275 to $2,875", time: "12 to 16 months" },
-  { size: "Medium", area: "4 to 9 sq in", per: "$350", sessions: "8 to 12", total: "$2,380 to $4,830", time: "15 to 20 months" },
-  { size: "Large", area: "9 to 25 sq in", per: "$600", sessions: "10 to 14", total: "$5,100 to $9,660", time: "18 to 24 months" },
-  { size: "Extra large", area: "over 25 sq in", per: "$800", sessions: "11 to 15", total: "$7,480 to $13,800", time: "20 to 26 months" },
+  { size: "Extra small", area: "under 1 sq in, about a coin", per: "$170", sessions: "6 to 10", total: "$867 to $1,955", time: "12 to 16 months" },
+  { size: "Small", area: "1 to 4 sq in, about a matchbook", per: "$250", sessions: "6 to 10", total: "$1,275 to $2,875", time: "12 to 16 months" },
+  { size: "Medium", area: "4 to 9 sq in, credit card to palm", per: "$350", sessions: "8 to 12", total: "$2,380 to $4,830", time: "15 to 20 months" },
+  { size: "Large", area: "9 to 25 sq in, bigger than a palm", per: "$600", sessions: "10 to 14", total: "$5,100 to $9,660", time: "18 to 24 months" },
+  { size: "Extra large", area: "over 25 sq in, sleeve or back piece", per: "$800", sessions: "11 to 15", total: "$7,480 to $13,800", time: "20 to 26 months" },
 ];
 
 const NATIONAL = [
@@ -112,6 +115,19 @@ export default function Home() {
         <p className="mx-auto mt-4 max-w-6xl text-xs text-gray-500">Estimates assume laser removal; saline and other methods are not covered.</p>
       </section>
 
+      <section id="key-takeaways" className="px-4 pt-14">
+        <div className="mx-auto max-w-5xl rounded-3xl border border-primary/20 bg-blue-50 p-6 sm:p-8">
+          <p className="text-sm font-semibold uppercase tracking-wide text-primary">Key takeaways</p>
+          <ul className="mt-3 grid gap-3 text-gray-800 sm:grid-cols-2">
+            <li>Published figures run from about $200 to $500 per session (RealSelf) up to an average near $697 (ASPS), because each source measures something different.</li>
+            <li>The total matters more than the session price. It is the price per session times the number of sessions, which depends on size, ink, location and skin type.</li>
+            <li>Insurance usually does not cover removal, so ask about payment plans and compare interest rates.</li>
+            <li>Ask every clinic what counts as one session and whether a package fits your goal.</li>
+          </ul>
+          <p className="mt-4 text-xs text-gray-500">Prices checked December 2026. Independent and educational; not medically reviewed, and not a quote.</p>
+        </div>
+      </section>
+
       <section id="at-a-glance" className="px-4 py-14">
         <div className="mx-auto max-w-5xl">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">Cost at a glance</p>
@@ -147,6 +163,7 @@ export default function Home() {
               </a>
             ))}
           </div>
+          <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm text-amber-900"><b>Why the numbers disagree.</b> One source may count a single treatment type, another averages many laser skin procedures, a third is one company&apos;s own price list, and some figures are from different years. Treat them as a range of what people report, not as a promise for your tattoo.</div>
           <h3 className="mt-10 text-xl font-semibold">How clinics price a session</h3>
           <p className="mt-2 text-gray-600">RealSelf notes that providers use different pricing policies, so two quotes are only comparable once you know which model each one uses.</p>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -260,6 +277,24 @@ export default function Home() {
           <ul className="mt-4 list-disc space-y-1 pl-5">
             {SOURCES.map((s) => (<li key={s.u}><a className="text-primary underline" href={s.u} rel="noopener noreferrer" target="_blank">{s.t}</a></li>))}
           </ul>
+        </div>
+      </section>
+
+      <section id="bottom-line" className="px-4 pb-14">
+        <div className="mx-auto grid max-w-5xl gap-4 lg:grid-cols-2">
+          <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
+            <h2 className="text-2xl font-bold tracking-tight">The bottom line</h2>
+            <p className="mt-3 text-gray-600">Budget for the whole course of treatment, not one visit. Use the calculator for a range, collect two or three clinic quotes, and compare the total, the laser used and what a session includes. Complete removal is not always possible, and the American Academy of Dermatology notes that a single laser cannot remove every ink color, so ask what result a clinic expects for your tattoo.</p>
+          </div>
+          <div className="rounded-2xl border border-line bg-white p-6 shadow-sm">
+            <h2 className="text-2xl font-bold tracking-tight">Why trust this page</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-gray-600">
+              <li>We are independent and not a clinic. We take no payment from clinics today, and any sponsored placement added later will be clearly labelled.</li>
+              <li>Every figure is either linked to a published source or labelled as our own planning estimate.</li>
+              <li>We show the working, so you can see why your estimate is what it is.</li>
+              <li>We are not medical professionals and this page is not medical advice. Read our <Link className="text-primary underline" href="/disclaimer">disclaimer</Link>.</li>
+            </ul>
+          </div>
         </div>
       </section>
 
