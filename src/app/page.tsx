@@ -129,6 +129,7 @@ export default function Home() {
               </tbody>
             </table>
           </div>
+          <div className="mt-5 flex flex-wrap items-center gap-3"><a href="#calculator" className="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">Get my personal estimate</a><span className="text-sm text-gray-500">Takes about a minute. No email needed.</span></div>
           <p className="mt-3 text-xs text-gray-500">Planning estimates, not quotes. Per-session figures are our midpoints of published ranges and include a 15% price margin in the total. Sessions are spaced 6 to 8 weeks apart.</p>
         </div>
       </section>
@@ -172,9 +173,10 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="clinic-quote" className="px-4 py-14">
+      <section id="clinic-quote" className="bg-blue-50 px-4 py-14">
         <div className="mx-auto max-w-4xl">
-          <h2 className="text-3xl font-bold">Got a Clinic Quote? Check It in 5 Steps</h2>
+          <p className="text-sm font-semibold uppercase tracking-wide text-primary">Before you pay</p>
+          <h2 className="mt-1 text-3xl font-bold tracking-tight">Got a clinic quote? Check it in 5 steps</h2>
           <ol className="mt-6 grid gap-3 sm:grid-cols-2">
             {STEPS.map((s, i) => (
               <li key={i} className="flex gap-4 rounded-xl border border-line bg-white p-4 shadow-sm">
@@ -186,7 +188,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="save-money" className="px-4 py-14">
+      <section id="save-money" className="bg-section px-4 py-14">
         <div className="mx-auto max-w-5xl">
           <h2 className="text-3xl font-bold tracking-tight">How to avoid overpaying</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -197,9 +199,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="faq" className="bg-section px-4 py-14">
+      <section id="faq" className="px-4 py-14">
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-3xl font-bold">Frequently asked questions</h2>
+          <h2 className="text-3xl font-bold tracking-tight">Frequently asked questions</h2>
           <div className="mt-6 divide-y divide-line rounded-xl border border-line bg-white">
             {FAQ.map((f) => (
               <details key={f.q} className="group p-4 hover:bg-section">
@@ -215,12 +217,23 @@ export default function Home() {
 
       <section id="sources" className="px-4 py-14">
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-3xl font-bold">How we estimate, and our sources</h2>
+          <h2 className="text-3xl font-bold tracking-tight">How we estimate, and our sources</h2>
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {[["1","Sessions","Start from a baseline, then adjust for Kirby-Desai factors."],["2","Price","A size-based per-session price from published ranges, with a 15% margin."],["3","Total","Sessions times price, shown as a range, never a single promise."]].map(([n,t,d]) => (<div key={t} className="rounded-xl border border-line bg-white p-4"><span className="text-xs font-bold text-primary">STEP {n}</span><p className="mt-1 font-semibold">{t}</p><p className="mt-1 text-sm text-gray-600">{d}</p></div>))}
+          </div>
           <p className="mt-2 text-sm text-gray-500">Last updated: December 2026</p>
           <p className="mt-4 text-gray-600">Session counts start from a baseline and adjust for the factors in the Kirby-Desai scale (skin type, location, ink colors, ink amount, layering). Prices combine a size-based price per session with a national US planning range, shown as a range with a 15% band. We do not adjust by state because we could not verify state-by-state clinic prices. One published benchmark: Removery lists $221 to $743 per session by size, and for a small tattoo over 12 sessions $3,768 pay-per-session against $2,199 for its Complete Removal Package (see our <a className="text-primary underline" href="/removery-cost">Removery cost breakdown</a>). See <a className="text-primary underline" href="/about">About &amp; methodology</a> for details. This is a simplified educational model, not the clinical scale itself, and not a quote.</p>
           <ul className="mt-4 list-disc space-y-1 pl-5">
             {SOURCES.map((s) => (<li key={s.u}><a className="text-primary underline" href={s.u} rel="noopener noreferrer" target="_blank">{s.t}</a></li>))}
           </ul>
+        </div>
+      </section>
+
+      <section className="px-4 pb-10">
+        <div className="mx-auto max-w-5xl rounded-3xl bg-gradient-to-br from-blue-600 to-blue-800 p-8 text-center text-white shadow-lg sm:p-12">
+          <h2 className="text-2xl font-bold sm:text-3xl">See your own range in a minute</h2>
+          <p className="mx-auto mt-2 max-w-xl text-blue-100">Eight questions, a clear estimate and the reasons behind it. Independent and free.</p>
+          <a href="#calculator" className="mt-6 inline-block rounded-xl bg-white px-6 py-3 font-semibold text-blue-700 transition hover:bg-blue-50">Calculate my cost</a>
         </div>
       </section>
 
